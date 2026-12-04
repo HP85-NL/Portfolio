@@ -540,17 +540,17 @@ const impTag = k => k ? `<span class="imp imp-${k}">${tr(IMPACT[k])}</span>` : '
 
 /* ============ PROJECTS ============ */
 const PROJECTS = [
-  { id:'lumenops', domain:'electronics', tier:'ap', data:'sim', folder:'lumenops-360', slides:['thumb.png','slide1.png','slide2.png'],
-    title:'LumenOps 360', impact:'est', 
-    hook:L('Where does a factory lose ~€798K a year?','Waar verliest een fabriek ~€798K per jaar?'),
-    ans:L('Mostly at changeovers between production runs.','Vooral bij omstellingen tussen productieruns.'),
-    kpi:'~€798K', kpiLabel:L('a year in losses found in a modelled LED factory','per jaar aan verliezen gevonden in een gemodelleerde LED-fabriek'),
+  { id:'lumenops', page:'lumenops-360.html', domain:'electronics', tier:'ap', data:'sim', folder:'lumenops-360', slides:['thumb.png','slide1.png','slide2.png'],
+    title:'LumenOps 360', impact:'sc', 
+    hook:L('Where does a factory lose its capacity?','Waar verliest een fabriek haar capaciteit?'),
+    ans:L('Mostly at changeovers: worth up to ~€798K a year in this simulated plant.','Vooral bij omstellingen: tot ~€798K per jaar waard in deze gesimuleerde fabriek.'),
+    kpi:'~€798K', kpiLabel:L('a year if three losses were fully recovered, in a simulated LED factory (upper bound)','per jaar als drie verliezen volledig worden teruggewonnen, in een gesimuleerde LED-fabriek (bovengrens)'),
     root:L('Rooted in: 4.5 years in LED production at Techno Electromech','Gebaseerd op: 4,5 jaar in LED-productie bij Techno Electromech'),
     stack:['Python','DuckDB','dbt','SQL','Power BI','Jupyter'],
     desc:`<p><strong>LumenOps 360</strong> models a fictional Dutch OEM LED manufacturer (LumenTech BV, Eindhoven) from order intake to dispatch, to find where time, material and money are lost on the shop floor. It is built on my own production engineering experience.</p>
-<p>Five pain points: <strong>OEE (Overall Equipment Effectiveness) at 68.2%</strong> vs 85% world-class, on-time delivery at 80.6%, first-pass yield at 96.7% with an unstable process, staffing fill rate at 83.1%, and €127K a year in overtime. Each one is benchmarked against Signify's 2024 Annual Report.</p>
+<p>Five pain points: <strong>OEE (Overall Equipment Effectiveness) at 68.2%</strong> vs 85% world-class, on-time delivery at 80.6%, first-pass yield at 96.7% with an unstable process, staffing fill rate at 83.1%, and €127K a year in overtime. Industry context comes from Signify's 2024 Annual Report.</p>
 <p>A seeded Python generator creates 14 tables (~16,400 rows), loaded into DuckDB and transformed through <strong>27 dbt models with 61 passing tests</strong>. Output feeds a six-page Power BI dashboard and three Jupyter notebooks (EDA, SPC control charts, hypothesis tests).</p>
-<p>Largest finding: changeover shifts lose <strong>8.56 OEE points</strong> (€42,348 a month). With staffing and shift standardisation, the modelled opportunity is <strong>~€66,500 a month (~€798K a year)</strong>.</p>`,
+<p>Largest finding: changeover shifts lose <strong>8.56 OEE points</strong> (€42,348 a month). Adding staffing and shift standardisation gives an upper-bound scenario of <strong>~€66,500 a month (~€798K a year)</strong>.</p>`,
     github:'https://github.com/HP85-NL/LumenOps-360',
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_lumenops360pdf-ugcPost-7470024768537198594-PhhN',
     youtube:'https://youtu.be/cirn6wvQV3I',
