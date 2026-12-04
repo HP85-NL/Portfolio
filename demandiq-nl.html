@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DemandIQ NL · Demand and inventory planning case study · Harshilkumar Patel</title>
+<meta name="description" content="DemandIQ NL: demand forecasting, safety stock and stockout-priority analysis on the public Walmart M5 dataset, framed as a Dutch FMCG distributor.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1C2B4A; --navy-2:#26375A; --ember:#E05C2A; --ember-text:#B8441A;
+  --bg:#F7F6F2; --card:#FFFFFF; --soft:#EFEDE6; --line:#E3E1DA; --line-2:#D6D3CA;
+  --ink:#1C2B4A; --ink-2:#3D4657; --ink-3:#5A6475; --ok:#3A7D2C;
+  --obs:#2F67C8; --est:#9A6B00; --sc:#6B4FA0;
+  --f-head:'Montserrat',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-num:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--f-body);background:var(--bg);color:var(--ink-2);line-height:1.65;font-size:16px;overflow-x:hidden}
+a{color:var(--ember-text)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar__row{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.bar__back{font-weight:600;font-size:14px;color:var(--navy);text-decoration:none}
+.bar__title{font-family:var(--f-head);font-weight:700;font-size:15px;color:var(--navy)}
+.bar__cv{font-size:14px;font-weight:600;color:#fff;background:#C2481B;padding:8px 14px;border-radius:6px;text-decoration:none}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:13px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:4px 10px;border:1px solid var(--line-2);border-radius:999px;background:#fff}
+.toc a:hover{border-color:var(--ember);color:var(--ember-text)}
+
+/* header */
+.head{padding:40px 0 8px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember-text)}
+h1{font-family:var(--f-head);font-weight:800;font-size:34px;line-height:1.2;color:var(--navy);margin-top:8px;text-wrap:balance}
+.sub{font-size:18px;margin-top:10px;max-width:760px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--soft);color:var(--ink-2)}
+.tag.navy{background:var(--navy);color:#fff}
+.notice{margin-top:18px;padding:12px 14px;border-left:3px solid var(--est);background:#FBF5E6;font-size:14px;color:#5C4A16}
+
+/* key numbers */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi__n{font-family:var(--f-num);font-weight:600;font-size:24px;color:var(--navy)}
+.kpi__t{font-size:13px;margin-top:4px}
+.imp{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.imp-obs{color:var(--obs)}.imp-est{color:var(--est)}.imp-sc{color:var(--sc)}
+
+/* sections */
+section{padding:36px 0 8px}
+h2{font-family:var(--f-head);font-weight:700;font-size:24px;color:var(--navy);margin-bottom:12px}
+h3{font-family:var(--f-head);font-weight:700;font-size:17px;color:var(--navy);margin:18px 0 6px}
+p+p{margin-top:10px}
+ul.list{margin:8px 0 0 20px}
+ul.list li{margin-top:4px}
+strong{color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto}
+code,.formula{font-family:var(--f-num);font-size:14px;color:var(--navy);background:var(--soft);padding:1px 6px;border-radius:4px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;counter-reset:s}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;position:relative}
+.flow b{display:block;color:var(--navy);font-size:14px}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;top:10px;right:12px;font-family:var(--f-num);font-size:12px;color:var(--ink-3)}
+
+/* findings */
+.find{border-left:3px solid var(--line-2);padding:4px 0 4px 14px;margin-top:16px}
+.find h3{margin-top:2px}
+.rec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+.rec dl{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:15px;margin-top:8px}
+.rec dt{font-weight:600;color:var(--ink)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.gal figure{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gal img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.gal figcaption{font-size:13px;padding:10px 12px}
+.gal figcaption b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;font-weight:600;font-size:14px;padding:10px 16px;border-radius:6px;text-decoration:none;border:1px solid var(--navy);color:var(--navy);background:#fff}
+.btn.primary{background:var(--navy);color:#fff}
+
+/* evidence */
+.st{font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.st-ok{background:#E7F2EC;color:#2E6447}
+.st-no{background:#F3E8E6;color:#8F3412}
+.st-page{background:#E6EEFA;color:#1F4E9A}
+
+footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media (max-width:760px){
+  h1{font-size:26px}
+  .sub{font-size:16px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr}
+  .rec dl{grid-template-columns:1fr;gap:2px}
+  .rec dd{margin-bottom:8px}
+  .bar__title{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="bar__row">
+      <a class="bar__back" href="index.html#st-plan">&larr; Back to portfolio</a>
+      <span class="bar__title">DemandIQ NL</span>
+      <a class="bar__cv" href="mailto:harshil.patel150@gmail.com?subject=CV%20request">Request CV</a>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a><a href="#problem">Business problem</a><a href="#data">Data</a><a href="#method">Method</a><a href="#findings">Findings</a><a href="#recommendations">Recommendations</a><a href="#impact">Impact &amp; assumptions</a><a href="#dashboard">Dashboard</a><a href="#technical">Technical</a><a href="#limitations">Limitations</a><a href="#evidence">Evidence</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="head">
+  <p class="eyebrow">Case study · Demand and inventory planning</p>
+  <h1>DemandIQ NL: which products and stores need attention first?</h1>
+  <p class="sub">A demand forecasting and safety stock analysis that ranks 23,311 product-store combinations by stockout priority and sizes the cost of a one-size-fits-all safety stock rule.</p>
+  <div class="tags">
+    <span class="tag navy">FMCG</span>
+    <span class="tag">Public data · Walmart M5 (Kaggle)</span>
+    <span class="tag">PostgreSQL · Python · XGBoost · Prophet · Power BI</span>
+  </div>
+  <p class="notice"><strong>Scenario, not a real company.</strong> The data is real public sales data from 10 Walmart stores in the US. For this case it is framed as a fictional Utrecht FMCG distributor (called "Patel Mart B.V." in the repository), with Dutch store regions and category names as labels. All findings describe the dataset, not a real Dutch business.</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">23,311</div><div class="kpi__t">product-store combinations scored for stockout priority</div></div>
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">13.2%</div><div class="kpi__t">in the high-priority tier (3,071 combinations)</div></div>
+    <div class="kpi"><span class="imp imp-est">Estimated opportunity</span><div class="kpi__n">€593K</div><div class="kpi__t">a year in holding cost, against an assumed 14-day blanket buffer</div></div>
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">−22.7%</div><div class="kpi__t">forecast error (RMSE) for XGBoost vs Prophet, 10 products, see limitations</div></div>
+  </div>
+</div>
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p><strong>Industry:</strong> fast-moving consumer goods (FMCG) distribution and retail.</p>
+  <p><strong>Scenario:</strong> a regional distributor supplies 10 stores with about 3,000 products across food, household and hobby categories. Inventory decisions are made in spreadsheets, with the same safety stock buffer for every product.</p>
+  <p><strong>Scope:</strong> load and model five years of daily sales, profile demand, compare two forecasting models, set safety stock and reorder points per product-store combination, rank them by stockout priority, and estimate the cost of the current blanket rule. Delivered as SQL, Python notebooks, a written report and a five-page Power BI dashboard.</p>
+  <p><strong>Why it matters to me:</strong> it builds on production capacity planning at Techno Electromech and on store-level demand forecasting and inventory planning at Bever.</p>
+</section>
+
+<section id="problem">
+  <h2>Business problem and objective</h2>
+  <p><strong>Problem.</strong> With one safety stock rule for all products (14 days of average demand in this scenario), fast-moving and volatile products still run out, while slow and stable products carry far more stock than they need. A planner responsible for 23,000+ product-store combinations cannot review each one by hand.</p>
+  <p><strong>Objective.</strong> Give the demand planner a weekly, ranked list of the product-store combinations that need attention, with a safety stock and reorder point for each, and put a number on what the blanket rule costs in tied-up stock.</p>
+</section>
+
+<section id="data">
+  <h2>Data</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:170px">Item</th><th>Detail</th></tr>
+    <tr><td>Source</td><td>M5 Forecasting Accuracy competition (Kaggle): daily unit sales from 10 Walmart stores in three US states, published for public use.</td></tr>
+    <tr><td>Period</td><td>About five years of daily sales (original dates 2011–2016). The dashboard shows them shifted to recent years for the scenario.</td></tr>
+    <tr><td>Grain</td><td>Units sold per product, per store, per day. Prices are weekly sell prices per product and store.</td></tr>
+    <tr><td>Volume</td><td>58.3M rows after reshaping into the staging layer; 37.2M rows in the sales fact table; 23,311 product-store combinations in the inventory engine.</td></tr>
+    <tr><td>Key entities</td><td>Product (item, department, category), store (mapped to a Dutch region), date (calendar and holiday flags), price.</td></tr>
+    <tr><td>Data model</td><td>Star schema in PostgreSQL: <code>dim_product</code>, <code>dim_store</code>, <code>dim_date</code>, <code>dim_price</code>, <code>fact_sales</code>, plus <code>fact_inventory</code> for safety stock, reorder points and risk scores. Five SQL views feed Power BI.</td></tr>
+    <tr><td>Known limitations</td><td>No stock-on-hand, supplier or lead-time data in the source. Prices are in US dollars in the source and shown as euros. Dutch regions, category names and holidays are scenario labels, not Dutch data.</td></tr>
+  </table></div>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <div class="flow">
+    <div><b>Load and reshape</b>Stream the wide CSV (1,913 day columns) in chunks into long format in PostgreSQL.</div>
+    <div><b>Model the data</b>Build the star schema and the fact tables in SQL.</div>
+    <div><b>Profile demand</b>ABC classification by revenue, seasonality, categories, zero-sales days.</div>
+    <div><b>Forecast</b>Prophet vs XGBoost on 10 high-revenue products in one store, last 28 days held out.</div>
+    <div><b>Safety stock</b>Per product-store: demand variability, assumed lead time, 95% service level.</div>
+    <div><b>Priority score</b>Rank every combination 0–100 and split into low, medium and high tiers.</div>
+    <div><b>Business value</b>Compare the statistical buffer with the 14-day blanket rule in SQL.</div>
+    <div><b>Report</b>Five-page Power BI dashboard on live SQL views.</div>
+  </div>
+
+  <h3>KPI definitions</h3>
+  <div class="tbl"><table>
+    <tr><th style="width:200px">KPI</th><th>Definition</th></tr>
+    <tr><td>Safety stock</td><td><span class="formula">Z × σ × √L</span>: Z = 1.65 (95% service level), σ = standard deviation of daily demand, L = lead time in days.</td></tr>
+    <tr><td>Reorder point</td><td><span class="formula">average daily demand × L + safety stock</span></td></tr>
+    <tr><td>Lead time (assumed)</td><td>By department: fresh and dairy 3 days; dry goods and cleaning 5 days; hobby, toys and garden 7 days.</td></tr>
+    <tr><td>Stockout priority score</td><td>0–100 index: 50% demand variability (coefficient of variation), 35% product importance (ABC class), 15% lead time. Weights are a judgement call, not fitted.</td></tr>
+    <tr><td>Excess inventory</td><td>Per combination: <span class="formula">max(14 × average daily demand − safety stock, 0) × average unit price</span></td></tr>
+    <tr><td>Holding cost saving</td><td>Excess inventory × 25% annual holding cost rate.</td></tr>
+    <tr><td>RMSE / MAPE</td><td>Root mean squared error and mean absolute percentage error of the forecast over the 28 held-out days.</td></tr>
+  </table></div>
+</section>
+
+<section id="findings">
+  <h2>Key findings</h2>
+
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>A small set of products carries most of the revenue</h3>
+    <p>997 Class A products generate 80% of revenue. These are the products where a stockout costs most, so they get the highest weight in the priority score.</p>
+  </div>
+
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>13.2% of product-store combinations fall in the high-priority tier</h3>
+    <p>3,071 of 23,311 combinations score in the high tier. Food has the highest share at 15.6%. Because the source has no stock-on-hand data, this ranks where volatile, important, long-lead-time products sit. It is not a measured stockout probability.</p>
+  </div>
+
+  <div class="find">
+    <span class="imp imp-est">Estimated opportunity</span>
+    <h3>The blanket 14-day buffer holds about €2.37M more stock than needed</h3>
+    <p>Setting safety stock from each product's own demand variability, instead of 14 days for everything, lowers stock by an estimated €2.37M. At a 25% holding cost rate that is about <strong>€593K a year</strong>. The assumptions behind this are listed under <a href="#impact">Impact and assumptions</a>.</p>
+  </div>
+
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>XGBoost had lower error than Prophet on all 10 test products</h3>
+    <p>Average RMSE was 22.7% lower and MAPE 21.3% lower over the 28 held-out days. The two models did not use the same information in the test window, so this is not yet a fair model choice; see <a href="#limitations">Limitations</a>.</p>
+  </div>
+</section>
+
+<section id="recommendations">
+  <h2>Business recommendations</h2>
+  <p>What a demand planning or inventory manager could consider, if this were their data.</p>
+
+  <div class="rec">
+    <h3 style="margin-top:0">1. Pilot variability-based safety stock on Class A food</h3>
+    <dl>
+      <dt>What it means</dt><dd>The blanket rule over-stocks stable products and under-protects volatile ones.</dd>
+      <dt>Who acts</dt><dd>Demand planning, with inventory control and category management.</dd>
+      <dt>Decision</dt><dd>Replace the 14-day buffer with <span class="formula">Z × σ × √L</span> for Class A food in one region for 8–12 weeks.</dd>
+      <dt>Trade-off</dt><dd>Less stock and working capital, against a higher stockout risk where demand or lead times vary more than the data shows.</dd>
+      <dt>Needed first</dt><dd>Real supplier lead times and their variability, stock on hand, minimum order quantities and shelf-life limits.</dd>
+      <dt>How to monitor</dt><dd>Weekly: on-shelf availability or fill rate, weeks of cover, stock value. Monthly: holding cost and write-offs, pilot vs control region.</dd>
+    </dl>
+  </div>
+
+  <div class="rec">
+    <h3 style="margin-top:0">2. Use the priority score as a weekly review list</h3>
+    <dl>
+      <dt>What it means</dt><dd>Planners cannot check 23,000+ combinations; the score tells them where to look first.</dd>
+      <dt>Who acts</dt><dd>Replenishment planners and store operations.</dd>
+      <dt>Decision</dt><dd>Review reorder points and order quantities for the high tier every week, starting with Class A.</dd>
+      <dt>Trade-off</dt><dd>Planner time spent on the list, against fewer emergency orders and lost sales.</dd>
+      <dt>Needed first</dt><dd>Stock-on-hand data, so the score reflects real stock cover, and a check that the tier thresholds match planner capacity.</dd>
+      <dt>How to monitor</dt><dd>Share of high-tier combinations that run out in the next four weeks, compared with lower tiers.</dd>
+    </dl>
+  </div>
+
+  <div class="rec">
+    <h3 style="margin-top:0">3. Do not switch forecasting models yet</h3>
+    <dl>
+      <dt>What it means</dt><dd>XGBoost looks better, but the comparison was not like-for-like.</dd>
+      <dt>Who acts</dt><dd>Demand planning with the analytics team.</dd>
+      <dt>Decision</dt><dd>Re-run the test with both models forecasting the full 28 days ahead from the same cut-off, across more products and stores, against a simple seasonal baseline.</dd>
+      <dt>Trade-off</dt><dd>A few weeks of extra testing, against rolling out a model whose real accuracy is unknown.</dd>
+      <dt>How to monitor</dt><dd>Forecast accuracy and bias by product class, every planning cycle.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="impact">
+  <h2>Impact and assumptions</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:200px">Item</th><th>€593K estimated holding cost saving</th></tr>
+    <tr><td>Classification</td><td><span class="imp imp-est" style="display:inline">Estimated opportunity</span>, not a realised saving.</td></tr>
+    <tr><td>Baseline</td><td>An assumed blanket rule: safety stock = 14 days of average demand, for every product and store.</td></tr>
+    <tr><td>Calculation</td><td>Excess units per combination × average unit price = €2.37M excess stock; × 25% annual holding cost rate = €593K. See <a href="https://github.com/HP85-NL/demandiq-nl/blob/main/sql/05_business_value_calculation.sql" target="_blank" rel="noopener">05_business_value_calculation.sql</a>.</td></tr>
+    <tr><td>Data used</td><td>Average daily demand, demand variability and average price per product-store from the M5 data.</td></tr>
+    <tr><td>Assumptions</td><td>Lead times by department (3, 5 or 7 days); 95% service level; 25% holding cost rate (a common rule of thumb); source prices in US dollars treated as euros.</td></tr>
+    <tr><td>Time period</td><td>Averages over the full sales history.</td></tr>
+    <tr><td>Not included</td><td>Implementation costs, stockout costs if service drops, order quantity and shelf-life constraints.</td></tr>
+  </table></div>
+</section>
+
+<section id="dashboard">
+  <h2>Dashboard and walkthrough</h2>
+  <p>Five Power BI pages connected to the PostgreSQL views. Screenshots below; the live version opens in Power BI without signing in.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://app.powerbi.com/view?r=eyJrIjoiMmIyY2MxYjUtZjhkYS00MTcxLWIzYzMtM2Q0N2E4Mzk2YjRkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener">Open the live dashboard</a>
+    <a class="btn" href="https://youtu.be/gM0MevjftUg" target="_blank" rel="noopener">Watch the video walkthrough</a>
+  </div>
+  <div class="gal">
+    <figure><img src="assets/projects/demandiq-nl/screens/stockout_risk.png" alt="Stockout risk page: share of high-priority combinations by category and a detail table" loading="lazy" width="1245" height="697"><figcaption><b>Stockout risk.</b> Share of high-priority combinations by category, with a product-store table a planner can sort and act on.</figcaption></figure>
+    <figure><img src="assets/projects/demandiq-nl/screens/inventory_health.png" alt="Inventory health page: safety stock, reorder point and average daily demand" loading="lazy" width="1281" height="720"><figcaption><b>Inventory health.</b> Average safety stock (5.47 units) and reorder point (17.54 units), with a region and category detail table.</figcaption></figure>
+    <figure><img src="assets/projects/demandiq-nl/screens/forecast_vs_actual.png" alt="Forecast versus actual page for the XGBoost model" loading="lazy" width="1280" height="721"><figcaption><b>Forecast vs actual.</b> XGBoost predictions against actual demand for the test products.</figcaption></figure>
+    <figure><img src="assets/projects/demandiq-nl/screens/executive_summary.png" alt="Executive summary page with revenue, units and products" loading="lazy" width="1240" height="693"><figcaption><b>Executive summary.</b> Revenue, units and product counts, with the seasonal sales pattern.</figcaption></figure>
+  </div>
+</section>
+
+<section id="technical">
+  <h2>Technical implementation</h2>
+  <ul class="list">
+    <li><strong>Loading:</strong> the source file has 1,913 day columns, above PostgreSQL's 1,600-column limit, so it is streamed in chunks and reshaped to one row per product, store and day (Python, pandas, SQLAlchemy).</li>
+    <li><strong>Warehouse:</strong> staging, dimension and fact layers in PostgreSQL 15, with five analytical views for Power BI.</li>
+    <li><strong>Forecasting:</strong> Prophet (trend and seasonality); XGBoost with 7, 14 and 28-day lags, rolling means and calendar features.</li>
+    <li><strong>Inventory engine:</strong> Python notebook writing safety stock, reorder points and scores back to <code>fact_inventory</code>.</li>
+    <li><strong>Reporting:</strong> Power BI Desktop connected to PostgreSQL.</li>
+  </ul>
+</section>
+
+<section id="limitations">
+  <h2>Limitations and next steps</h2>
+  <ul class="list">
+    <li><strong>US data, Dutch labels.</strong> Regional and holiday patterns in the dashboard come from US stores and are not evidence about Dutch demand.</li>
+    <li><strong>No stock on hand.</strong> The priority score ranks where risk is likely to sit; it cannot measure actual stockouts.</li>
+    <li><strong>Assumed lead times and holding cost rate.</strong> Real supplier data would change safety stock and the euro estimate.</li>
+    <li><strong>Forecast comparison is not like-for-like.</strong> XGBoost used recent actual demand (lags and rolling averages up to the previous day) inside the test window, while Prophet forecast all 28 days from the cut-off. Next step: both models forecasting 28 days ahead, more products and stores, and a seasonal naive baseline.</li>
+    <li><strong>Small forecast test.</strong> 10 products in one store.</li>
+    <li><strong>Not independently audited.</strong> The code and calculations have not yet been reviewed by a third party.</li>
+  </ul>
+</section>
+
+<section id="evidence">
+  <h2>Evidence and resources</h2>
+  <div class="tbl"><table>
+    <tr><th>Evidence</th><th style="width:150px">Status</th><th>Link</th></tr>
+    <tr><td>Business problem, method, findings, recommendations</td><td><span class="st st-page">On this page</span></td><td>Above</td></tr>
+    <tr><td>Project report (PDF)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/DemandIQ_NL_Report.pdf" target="_blank" rel="noopener">DemandIQ_NL_Report.pdf</a></td></tr>
+    <tr><td>Project blueprint (PDF)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/DemandIQ_NL_Blueprint.pdf" target="_blank" rel="noopener">DemandIQ_NL_Blueprint.pdf</a></td></tr>
+    <tr><td>Star schema and warehouse SQL</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/sql/01_star_schema.sql" target="_blank" rel="noopener">Schema</a> · <a href="https://github.com/HP85-NL/demandiq-nl/blob/main/sql/03_warehouse_layer.sql" target="_blank" rel="noopener">Dimensions</a> · <a href="https://github.com/HP85-NL/demandiq-nl/blob/main/sql/04_warehouse_facts.sql" target="_blank" rel="noopener">Facts</a></td></tr>
+    <tr><td>Business value calculation (SQL)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/sql/05_business_value_calculation.sql" target="_blank" rel="noopener">05_business_value_calculation.sql</a></td></tr>
+    <tr><td>Power BI views (SQL)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/sql/07_powerbi_views.sql" target="_blank" rel="noopener">07_powerbi_views.sql</a></td></tr>
+    <tr><td>Demand analysis and ABC classification</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/notebooks/03_eda.ipynb" target="_blank" rel="noopener">03_eda.ipynb</a></td></tr>
+    <tr><td>Forecasting (Prophet vs XGBoost)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/notebooks/04_forecasting.ipynb" target="_blank" rel="noopener">04_forecasting.ipynb</a></td></tr>
+    <tr><td>Inventory engine (safety stock, score)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/notebooks/05_inventory_engine.ipynb" target="_blank" rel="noopener">05_inventory_engine.ipynb</a></td></tr>
+    <tr><td>Live Power BI dashboard</td><td><span class="st st-ok">View online</span></td><td><a href="https://app.powerbi.com/view?r=eyJrIjoiMmIyY2MxYjUtZjhkYS00MTcxLWIzYzMtM2Q0N2E4Mzk2YjRkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener">Open dashboard</a></td></tr>
+    <tr><td>Video walkthrough</td><td><span class="st st-ok">Watch</span></td><td><a href="https://youtu.be/gM0MevjftUg" target="_blank" rel="noopener">YouTube</a></td></tr>
+    <tr><td>Power BI file (.pbix)</td><td><span class="st st-no">Not yet published</span></td><td>—</td></tr>
+    <tr><td>Full data dictionary</td><td><span class="st st-no">Not yet published</span></td><td>Summary under <a href="#data">Data</a></td></tr>
+  </table></div>
+  <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">Evidence published is not the same as evidence audited: these files show what was built, and have not yet been independently reviewed.</p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <a href="index.html#st-plan">&larr; Back to portfolio</a>
+  <a href="https://github.com/HP85-NL/demandiq-nl" target="_blank" rel="noopener">Full repository on GitHub</a>
+  <a href="mailto:harshil.patel150@gmail.com?subject=DemandIQ%20NL">Questions? Email me</a>
+</footer>
+
+</body>
+</html>

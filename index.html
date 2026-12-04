@@ -555,7 +555,7 @@ const PROJECTS = [
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_lumenops360pdf-ugcPost-7470024768537198594-PhhN',
     youtube:'https://youtu.be/cirn6wvQV3I',
     dashboard:'https://app.powerbi.com/view?r=eyJrIjoiODcwMWMyM2UtZmJlZC00Y2ZmLTgyNjEtOGJhODFiYmJiMzk3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9' },
-  { id:'demandiq', domain:'fmcg', tier:'ap', data:'pub', dataNote:'Walmart M5 (Kaggle)', folder:'demandiq-nl', slides:['thumb.png','slide1.png','slide2.png','slide3.png'],
+  { id:'demandiq', page:'demandiq-nl.html', domain:'fmcg', tier:'ap', data:'pub', dataNote:'Walmart M5 (Kaggle)', folder:'demandiq-nl', slides:['thumb.png','slide1.png','slide2.png','slide3.png'],
     title:'DemandIQ NL', impact:'est', 
     hook:L('How much stock is too much?','Hoeveel voorraad is te veel?'),
     ans:L('€593K a year too much, across 23,311 product-store combinations.','€593K per jaar te veel, over 23.311 product-winkelcombinaties.'),
@@ -563,7 +563,7 @@ const PROJECTS = [
     root:L('Builds on: capacity planning at Techno Electromech and forecasting at Bever','Bouwt voort op: capaciteitsplanning bij Techno Electromech en forecasting bij Bever'),
     stack:['PostgreSQL','Python','XGBoost','Prophet','Power BI'],
     desc:`<p><strong>DemandIQ NL</strong> is end-to-end FMCG demand analytics built on the public Walmart M5 sales dataset (Kaggle), framed as a Dutch distributor. A star-schema warehouse in PostgreSQL feeds the forecasting and inventory models.</p>
-<p>XGBoost outperformed Prophet on both RMSE and MAPE (forecast error measures). An inventory engine builds a stockout risk score (0–100) across <strong>23,311 SKU-store combinations</strong> and identifies <strong>€593K in projected annual holding-cost savings</strong>.</p>
+<p>In a first test on 10 products, XGBoost had lower forecast error than Prophet (RMSE and MAPE). An inventory engine builds a stockout risk score (0–100) across <strong>23,311 SKU-store combinations</strong> and identifies <strong>€593K in projected annual holding-cost savings</strong>.</p>
 <p>Delivered as a 5-page Power BI dashboard (Executive Summary, Stockout Risk, Inventory Health, Regional Performance, Forecast vs Actual) connected live to PostgreSQL.</p>`,
     github:'https://github.com/HP85-NL/demandiq-nl',
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_demandiqnllinkedinpdf-activity-7455141627809079296-o15q',
@@ -802,6 +802,7 @@ function openModal(p) {
   document.getElementById('cDots').innerHTML = activeSlides.map((_, i) => `<div class="c-dot${i===0?' active':''}" data-i="${i}"></div>`).join('');
   renderSlide();
   let acts = '';
+  if (p.page) acts += `<a href="${p.page}" class="act live">${tr(L('Read the full case study →','Lees de volledige case →'))}</a>`;
   if (p.fieldNotes) acts += `<a href="${p.fieldNotes}" class="act live">${tr(L('Read the Field Notes →','Lees de Field Notes →'))}</a>`;
   if (p.dashboard) acts += `<a href="${p.dashboard}" target="_blank" rel="noopener" class="act live">${tr(L('Live dashboard','Live dashboard'))}</a>`;
   if (p.github) acts += `<a href="${p.github}" target="_blank" rel="noopener" class="act">GitHub</a>`;
