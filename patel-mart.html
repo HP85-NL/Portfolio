@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patel Mart Supply Chain Intelligence · Order fulfilment case study · Harshilkumar Patel</title>
+<meta name="description" content="Patel Mart: automated order data pipeline and OTIF analysis with n8n, Supabase and AI-assisted KPIs.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1C2B4A; --navy-2:#26375A; --ember:#E05C2A; --ember-text:#B8441A;
+  --bg:#F7F6F2; --card:#FFFFFF; --soft:#EFEDE6; --line:#E3E1DA; --line-2:#D6D3CA;
+  --ink:#1C2B4A; --ink-2:#3D4657; --ink-3:#5A6475; --ok:#3A7D2C;
+  --obs:#2F67C8; --est:#9A6B00; --sc:#6B4FA0;
+  --f-head:'Montserrat',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-num:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--f-body);background:var(--bg);color:var(--ink-2);line-height:1.65;font-size:16px;overflow-x:hidden}
+a{color:var(--ember-text)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar__row{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.bar__back{font-weight:600;font-size:14px;color:var(--navy);text-decoration:none}
+.bar__title{font-family:var(--f-head);font-weight:700;font-size:15px;color:var(--navy)}
+.bar__cv{font-size:14px;font-weight:600;color:#fff;background:#C2481B;padding:8px 14px;border-radius:6px;text-decoration:none}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:13px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:4px 10px;border:1px solid var(--line-2);border-radius:999px;background:#fff}
+.toc a:hover{border-color:var(--ember);color:var(--ember-text)}
+
+/* header */
+.head{padding:40px 0 8px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember-text)}
+h1{font-family:var(--f-head);font-weight:800;font-size:34px;line-height:1.2;color:var(--navy);margin-top:8px;text-wrap:balance}
+.sub{font-size:18px;margin-top:10px;max-width:760px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:4px;background:var(--soft);color:var(--ink-2)}
+.tag.navy{background:var(--navy);color:#fff}
+.notice{margin-top:18px;padding:12px 14px;border-left:3px solid var(--est);background:#FBF5E6;font-size:14px;color:#5C4A16}
+
+/* key numbers */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi__n{font-family:var(--f-num);font-weight:600;font-size:24px;color:var(--navy)}
+.kpi__t{font-size:13px;margin-top:4px}
+.imp{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.imp-obs{color:var(--obs)}.imp-est{color:var(--est)}.imp-sc{color:var(--sc)}
+
+/* sections */
+section{padding:36px 0 8px}
+h2{font-family:var(--f-head);font-weight:700;font-size:24px;color:var(--navy);margin-bottom:12px}
+h3{font-family:var(--f-head);font-weight:700;font-size:17px;color:var(--navy);margin:18px 0 6px}
+p+p{margin-top:10px}
+ul.list{margin:8px 0 0 20px}
+ul.list li{margin-top:4px}
+strong{color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto}
+code,.formula{font-family:var(--f-num);font-size:14px;color:var(--navy);background:var(--soft);padding:1px 6px;border-radius:4px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;counter-reset:s}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;position:relative}
+.flow b{display:block;color:var(--navy);font-size:14px}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;top:10px;right:12px;font-family:var(--f-num);font-size:12px;color:var(--ink-3)}
+
+/* findings */
+.find{border-left:3px solid var(--line-2);padding:4px 0 4px 14px;margin-top:16px}
+.find h3{margin-top:2px}
+.rec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+.rec dl{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:15px;margin-top:8px}
+.rec dt{font-weight:600;color:var(--ink)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.gal figure{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gal img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.gal figcaption{font-size:13px;padding:10px 12px}
+.gal figcaption b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;font-weight:600;font-size:14px;padding:10px 16px;border-radius:6px;text-decoration:none;border:1px solid var(--navy);color:var(--navy);background:#fff}
+.btn.primary{background:var(--navy);color:#fff}
+
+/* evidence */
+.st{font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.st-ok{background:#E7F2EC;color:#2E6447}
+.st-no{background:#F3E8E6;color:#8F3412}
+.st-page{background:#E6EEFA;color:#1F4E9A}
+
+footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media (max-width:760px){
+  h1{font-size:26px}
+  .sub{font-size:16px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr}
+  .rec dl{grid-template-columns:1fr;gap:2px}
+  .rec dd{margin-bottom:8px}
+  .bar__title{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="bar__row">
+      <a class="bar__back" href="index.html#st-deliver">&larr; Back to portfolio</a>
+      <span class="bar__title">Patel Mart: AI in Supply Chain</span>
+      <a class="bar__cv" href="mailto:harshil.patel150@gmail.com?subject=CV%20request">Request CV</a>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a><a href="#problem">Business problem</a><a href="#data">Data</a><a href="#method">Method</a><a href="#findings">Findings</a><a href="#recommendations">Recommendations</a><a href="#impact">Impact &amp; assumptions</a><a href="#dashboard">Dashboard</a><a href="#technical">Technical</a><a href="#limitations">Limitations</a><a href="#evidence">Evidence</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="head">
+  <p class="eyebrow">Case study · Order fulfilment and data automation</p>
+  <h1>Patel Mart: how on-time is "on time", and can the reporting run itself?</h1>
+  <p class="sub">An automated pipeline that loads daily order files from email into a cloud database, and an AI-assisted analysis of delivery performance: on time, in full, and OTIF (on time and in full) per customer.</p>
+  <div class="tags">
+    <span class="tag navy">FMCG</span>
+    <span class="tag">Course data · Codebasics supply chain challenge</span>
+    <span class="tag">n8n · Docker · Supabase PostgreSQL · SQL · Quadratic AI</span>
+  </div>
+  <p class="notice"><strong>Course dataset, renamed.</strong> The order data comes from the Codebasics supply chain challenge (the "AtliQ Mart" FMCG case), renamed here as Patel Mart. It is not a real company's data. A separate DemandIQ case uses the name "Patel Mart B.V." for a different fictional business; the two are not connected.</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">28.9%</div><div class="kpi__t">of orders on time and in full (OTIF)</div></div>
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">59.2%</div><div class="kpi__t">of orders on time</div></div>
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">52.9%</div><div class="kpi__t">of orders in full, while 96.6% of volume was delivered</div></div>
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">8.4%</div><div class="kpi__t">OTIF for Price Rite, against a 62% customer target</div></div>
+  </div>
+</div>
+
+<section id="overview">
+  <h2>Overview</h2>
+  <p><strong>Industry:</strong> fast-moving consumer goods: dairy, food and beverages sold to retail chains.</p>
+  <p><strong>Scenario:</strong> a growing food manufacturer serves 35 retail customers with 18 products. Customers complain about late and incomplete deliveries, and the order data arrives as daily CSV files by email that someone has to process by hand.</p>
+  <p><strong>Scope:</strong> automate the daily loading of order data, store it in a star schema in a cloud database, calculate the standard fulfilment KPIs, and find the customers furthest from their service targets.</p>
+  <p><strong>Why it matters to me:</strong> at Techno Electromech I traced late dispatches back to communication gaps between store, quality, packing and dispatch, and cut order-to-dispatch time by two days. OTIF is the customer-facing measure of that same chain.</p>
+</section>
+
+<section id="problem">
+  <h2>Business problem and objective</h2>
+  <p><strong>Problem.</strong> The company does not know how often orders arrive both on time and complete, or which customers suffer most. Reporting depends on manual work with daily files.</p>
+  <p><strong>Objective.</strong> Remove the manual loading step, give the supply chain manager reliable fulfilment KPIs per customer, and show where the gap to each customer's target is largest.</p>
+</section>
+
+<section id="data">
+  <h2>Data</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:170px">Item</th><th>Detail</th></tr>
+    <tr><td>Source</td><td>Codebasics supply chain challenge dataset (AtliQ Mart), renamed; dates shifted to 2025. A daily file was emailed to test the automated load.</td></tr>
+    <tr><td>Grain</td><td>One row per order line (order × product) and one row per order, each with on-time and in-full flags; customer targets per customer.</td></tr>
+    <tr><td>Volume</td><td>25,886 order lines and 13,652 orders; 35 customers; 18 products.</td></tr>
+    <tr><td>Data model</td><td>Supabase PostgreSQL star schema: <code>fact_order_line</code>, <code>fact_aggregate</code>, <code>dim_customers</code>, <code>dim_products</code> (prices in INR and USD), <code>dim_targets_orders</code>.</td></tr>
+    <tr><td>Known limitations</td><td>Course dataset, so the patterns were designed for the challenge. The raw CSV files and the exported n8n workflow are not in the repository.</td></tr>
+  </table></div>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <div class="flow">
+    <div><b>Trigger</b>n8n, running in Docker, watches Gmail for messages titled "Daily Sales".</div>
+    <div><b>Extract</b>Two CSV attachments are read in parallel and dates converted to ISO format.</div>
+    <div><b>Load</b>Rows are inserted into the order-line and order tables in Supabase.</div>
+    <div><b>Test</b>A live test loaded one day's file (354 rows) without manual steps.</div>
+    <div><b>Model</b>Star schema with keys on orders and order lines.</div>
+    <div><b>Calculate</b>Seven fulfilment KPIs in SQL, overall and per customer.</div>
+    <div><b>Analyse</b>Quadratic AI (an AI spreadsheet) connected to the database, used to query and summarise the KPIs.</div>
+    <div><b>Document</b>The KPI logic is also written as SQL scripts in the repository.</div>
+  </div>
+
+  <h3>KPI definitions</h3>
+  <div class="tbl"><table>
+    <tr><th style="width:210px">KPI</th><th>Definition</th></tr>
+    <tr><td>On time %</td><td>Orders delivered on or before the agreed date / all orders</td></tr>
+    <tr><td>In full %</td><td>Orders delivered with the full ordered quantity / all orders</td></tr>
+    <tr><td>OTIF %</td><td>Orders both on time and in full / all orders</td></tr>
+    <tr><td>Line fill rate</td><td>Order lines delivered in full / all order lines</td></tr>
+    <tr><td>Volume fill rate</td><td><span class="formula">total delivered quantity / total ordered quantity</span></td></tr>
+    <tr><td>OTIF gap</td><td>Customer's OTIF target − actual OTIF</td></tr>
+  </table></div>
+</section>
+
+<section id="findings">
+  <h2>Key findings</h2>
+
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>Fewer than one in three orders is on time and complete</h3>
+    <p>OTIF is 28.9%. On time (59.2%) and in full (52.9%) each fail on their own, and together they leave less than a third of orders right.</p>
+  </div>
+
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>Almost all volume arrives, but many orders miss a few units</h3>
+    <p>96.6% of the ordered quantity was delivered, yet only 66% of order lines were complete. The problem is many small shortfalls spread over many orders, not large missing deliveries. About 3.8% of ordered value was not delivered.</p>
+  </div>
+
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>The same in-full rate in every category</h3>
+    <p>Dairy, food and beverages all sit at about 66% line fill. A problem that looks the same everywhere points to how stock is allocated across orders rather than one product group, though this data alone cannot prove the cause.</p>
+  </div>
+
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>Some large customers are far below their targets</h3>
+    <p>Price Rite reaches 8.4% OTIF against a 62% target, a 54-point gap, mostly because orders arrive incomplete (16.6% in full). Lidl's problem is the opposite: deliveries are fairly complete but only 29.6% on time. Late orders are on average 1.7 days late, at most 3.</p>
+  </div>
+</section>
+
+<section id="recommendations">
+  <h2>Business recommendations</h2>
+  <p>What a supply chain or customer service manager could consider, if this were their data.</p>
+
+  <div class="rec">
+    <h3 style="margin-top:0">1. Fix "in full" first, starting with the customers furthest from target</h3>
+    <dl>
+      <dt>What it means</dt><dd>Small shortfalls on many lines drag OTIF down even though nearly all volume ships.</dd>
+      <dt>Who acts</dt><dd>Supply planning and the warehouse, with account managers.</dd>
+      <dt>Decision</dt><dd>Review how available stock is allocated when it cannot cover all orders, and agree with key customers whether to ship complete orders a day later or partial orders on time.</dd>
+      <dt>Trade-off</dt><dd>Complete orders against on-time orders; protecting priority customers against fairness to others.</dd>
+      <dt>Needed first</dt><dd>Stock on hand at the time of picking, the allocation rules used, and each customer's own definition of "in full".</dd>
+      <dt>How to monitor</dt><dd>Weekly line fill and OTIF per customer against target.</dd>
+    </dl>
+  </div>
+
+  <div class="rec">
+    <h3 style="margin-top:0">2. Treat on-time and in-full problems as different problems</h3>
+    <dl>
+      <dt>What it means</dt><dd>Price Rite needs complete orders; Lidl needs punctual ones. One generic action will not help both.</dd>
+      <dt>Who acts</dt><dd>Customer service and logistics.</dd>
+      <dt>Decision</dt><dd>Split the customer list by main failure type and agree a separate action plan for each group.</dd>
+      <dt>How to monitor</dt><dd>On time % and in full % per customer, every week.</dd>
+    </dl>
+  </div>
+
+  <div class="rec">
+    <h3 style="margin-top:0">3. Keep the automated load, and add data-quality checks</h3>
+    <dl>
+      <dt>What it means</dt><dd>Automation removes manual work, but an emailed file can arrive twice, late or in the wrong format.</dd>
+      <dt>Who acts</dt><dd>The analyst or data team that owns the pipeline.</dd>
+      <dt>Decision</dt><dd>Add checks for duplicate orders, missing days and row counts, and an alert when a file fails to load.</dd>
+      <dt>How to monitor</dt><dd>Daily load status and row counts against the expected number.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="impact">
+  <h2>Impact and assumptions</h2>
+  <p>All figures on this page are <span class="imp imp-obs" style="display:inline">observed findings</span> measured in the dataset. No savings are estimated. The automation's benefit is the removal of a manual daily step; the time saved has not been measured.</p>
+</section>
+
+<section id="dashboard">
+  <h2>Pipeline, results and walkthrough</h2>
+  <div class="btns">
+    <a class="btn primary" href="https://youtu.be/DSeFxvGSeaQ" target="_blank" rel="noopener">Watch the video walkthrough</a>
+    <a class="btn" href="https://github.com/HP85-NL/Supply-chain-intelligence-/blob/main/N8N%20workflow.mp4" target="_blank" rel="noopener">See the n8n workflow running</a>
+  </div>
+  <div class="gal" style="align-items:start">
+    <figure><img src="assets/projects/patel-mart/screens/n8n_workflow.png" alt="n8n workflow from Gmail trigger to two database inserts" loading="lazy" width="692" height="384"><figcaption><b>Automated load.</b> The n8n workflow: Gmail trigger, two CSV extractions, two database inserts.</figcaption></figure>
+    <figure><img src="assets/projects/patel-mart/screens/kpi_result.png" alt="Summary of the seven fulfilment KPIs" loading="lazy" width="688" height="661"><figcaption><b>KPI results.</b> The seven fulfilment KPIs, generated with Quadratic AI from the database.</figcaption></figure>
+    <figure><img src="assets/projects/patel-mart/screens/top_customers.png" alt="Top five customers by order value with on-time, in-full and OTIF" loading="lazy" width="682" height="388"><figcaption><b>Top customers.</b> The five largest customers by order value, with on time, in full and OTIF.</figcaption></figure>
+  </div>
+</section>
+
+<section id="technical">
+  <h2>Technical implementation</h2>
+  <ul class="list">
+    <li><strong>Automation:</strong> n8n in Docker Desktop; Gmail trigger filtered on subject; date conversion in n8n expressions.</li>
+    <li><strong>Database:</strong> Supabase (hosted PostgreSQL) with primary keys on orders and order lines.</li>
+    <li><strong>SQL:</strong> KPI queries with common table expressions, conditional sums and per-customer breakdowns.</li>
+    <li><strong>AI-assisted analysis:</strong> Quadratic AI connected to the database to write queries from plain-language questions; the same KPI logic is kept as SQL scripts.</li>
+  </ul>
+</section>
+
+<section id="limitations">
+  <h2>Limitations and next steps</h2>
+  <ul class="list">
+    <li><strong>Course data.</strong> The dataset was built for a learning challenge, so the patterns are designed, not observed in a real business.</li>
+    <li><strong>No root-cause data.</strong> The data has no stock levels or transport details, so the causes of late or incomplete orders cannot be confirmed.</li>
+    <li><strong>Pipeline tested on one day.</strong> The automated load was tested with one daily file; it has not run over a longer period.</li>
+    <li><strong>Workflow and raw files not published.</strong> Next step: export the n8n workflow to the repository, without credentials.</li>
+    <li><strong>Not independently audited.</strong> The code and calculations have not yet been reviewed by a third party.</li>
+  </ul>
+</section>
+
+<section id="evidence">
+  <h2>Evidence and resources</h2>
+  <div class="tbl"><table>
+    <tr><th>Evidence</th><th style="width:150px">Status</th><th>Link</th></tr>
+    <tr><td>Business problem, method, findings, recommendations</td><td><span class="st st-page">On this page</span></td><td>Above</td></tr>
+    <tr><td>Database schema (SQL)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/Supply-chain-intelligence-/blob/main/SQL/schema.sql" target="_blank" rel="noopener">schema.sql</a></td></tr>
+    <tr><td>Fulfilment KPI calculations (SQL)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/Supply-chain-intelligence-/blob/main/SQL/supply_chain_kpis.sql" target="_blank" rel="noopener">supply_chain_kpis.sql</a></td></tr>
+    <tr><td>Customer and revenue queries (SQL)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/Supply-chain-intelligence-/blob/main/SQL/kpi_queries.sql" target="_blank" rel="noopener">kpi_queries.sql</a> · <a href="https://github.com/HP85-NL/Supply-chain-intelligence-/blob/main/SQL/top_customers_kpi.sql" target="_blank" rel="noopener">top_customers_kpi.sql</a></td></tr>
+    <tr><td>n8n workflow recording</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/Supply-chain-intelligence-/blob/main/N8N%20workflow.mp4" target="_blank" rel="noopener">N8N workflow.mp4</a></td></tr>
+    <tr><td>Screenshots (pipeline, database, AI analysis)</td><td><span class="st st-ok">GitHub folder</span></td><td><a href="https://github.com/HP85-NL/Supply-chain-intelligence-/tree/main/Screenshots" target="_blank" rel="noopener">Screenshots</a></td></tr>
+    <tr><td>Video walkthrough</td><td><span class="st st-ok">Watch</span></td><td><a href="https://youtu.be/DSeFxvGSeaQ" target="_blank" rel="noopener">YouTube</a></td></tr>
+    <tr><td>Exported n8n workflow (JSON)</td><td><span class="st st-no">Not yet published</span></td><td>—</td></tr>
+    <tr><td>Project report (PDF)</td><td><span class="st st-no">Not yet published</span></td><td>—</td></tr>
+  </table></div>
+  <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">Evidence published is not the same as evidence audited: these files show what was built, and have not yet been independently reviewed.</p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <a href="index.html#st-deliver">&larr; Back to portfolio</a>
+  <a href="https://github.com/HP85-NL/Supply-chain-intelligence-" target="_blank" rel="noopener">Full repository on GitHub</a>
+  <a href="mailto:harshil.patel150@gmail.com?subject=Patel%20Mart%20Supply%20Chain%20Intelligence">Questions? Email me</a>
+</footer>
+
+</body>
+</html>
