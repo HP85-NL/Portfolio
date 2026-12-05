@@ -595,16 +595,16 @@ const PROJECTS = [
     github:'https://github.com/HP85-NL/Supply-chain-intelligence-',
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_ai-in-supplychain-activity-7452248531622588417-aTZN',
     youtube:'https://youtu.be/DSeFxvGSeaQ' },
-  { id:'commercial', domain:'fashion', tier:'ap', data:'sim', folder:'commercial-performance-diagnostic', slides:['thumb.png','Slide1.png','slide2.png','slide3.png'],
-    title:'Hoogland Commercial Diagnostic', impact:'obs', kpiImpact:'est', 
+  { id:'commercial', page:'hoogland-commercial.html', domain:'fashion', tier:'ap', data:'sim', folder:'commercial-performance-diagnostic', slides:['thumb.png','Slide1.png','slide2.png','slide3.png'],
+    title:'Hoogland Commercial Diagnostic', impact:'obs', 
     hook:L('Can promotions lose money?','Kunnen acties geld kosten?'),
-    ans:L('€40.5M of margin, in this modelled outdoor retailer.','€40,5M aan marge, bij deze gemodelleerde outdoorretailer.'),
-    kpi:'€53.6M', kpiLabel:L('margin uplift found across 55 modelled stores','margeverbetering gevonden in 55 gemodelleerde winkels'),
+    ans:L('All 18 campaigns ran below the average margin: €40.5M less margin, in this simulated retailer.','Alle 18 acties zaten onder de gemiddelde marge: €40,5M minder marge, bij deze gesimuleerde retailer.'),
+    kpi:'€40.5M', kpiLabel:L('less margin on campaign sales than at the average margin rate, in a simulated 55-store retailer','minder marge op actieverkopen dan tegen de gemiddelde marge, bij een gesimuleerde retailer met 55 winkels'),
     root:L('Rooted in: Bever','Gebaseerd op: Bever'),
     stack:['dbt','DuckDB','Python','Power BI','MotherDuck'],
-    desc:`<p><strong>Hoogland</strong> is a fictional Dutch outdoor retailer modelled on the A.S. Adventure / Decathlon type: 55 stores, €379M net revenue, 80K loyalty members, 620 SKUs and two years of transactions.</p>
-<p>A three-layer <strong>dbt warehouse</strong> (13 staging, 5 intermediate, 5 mart models) in DuckDB feeds a six-page Power BI dashboard through MotherDuck. A Python notebook tested six hypotheses with Difference-in-Differences, OLS regression, correlation and RFM/CLV segmentation.</p>
-<p><strong>Five of six hypotheses confirmed:</strong> promotions destroy €40.5M in margin; a €7.1M revenue gap between top and bottom quartile stores; <strong>€116M of working capital tied up</strong> in long-tail SKUs; top-tier loyalty members are worth 17.2× more but get identical treatment; weather explains €1.7M of demand variance. In this modelled business: <strong>€53.6M margin uplift + €116M capital release</strong>.</p>`,
+    desc:`<p><strong>Hoogland</strong> is a fictional Dutch outdoor retailer with 55 stores, €379M net revenue, 80K loyalty members, 620 SKUs and two years of transactions.</p>
+<p>A three-layer <strong>dbt warehouse</strong> (13 staging, 5 intermediate, 5 mart models) in DuckDB feeds a six-page Power BI dashboard through MotherDuck. A Python notebook tested six hypotheses with margin comparisons, store benchmarking, regression, correlation and RFM/CLV segmentation.</p>
+<p><strong>Key findings:</strong> all 18 campaigns ran below the average margin rate (€40.5M less margin on their sales); the slowest half of the range sells 4.6% of units; 25 stores sit below their store type's median sales per m² (about €7.1M a year); the two loyalty tiers are indistinguishable, while the top 10% of customers are worth 17.2× the bottom 10%.</p>`,
     github:'https://github.com/HP85-NL/Project-Hoogland-',
     youtube:'https://www.youtube.com/watch?v=UokNXfdN9Rk',
     dashboard:'https://app.powerbi.com/view?r=eyJrIjoiYTg1Yzc5NTktY2M0Ny00NGQ1LWFhMjctZjE1NjI0YzEyODc3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9' },
