@@ -416,7 +416,7 @@ section.block{padding:72px 0 0}
       <p class="skills__h t" data-en="Skills, and where to see them" data-nl="Vaardigheden, en waar je ze terugziet">Skills, and where to see them</p>
       <p class="skills__lead t" data-en="Each skill opens the project that shows it." data-nl="Elke vaardigheid opent het project waarin die terugkomt.">Each skill opens the project that shows it.</p>
       <div class="skills__grid">
-        <div class="skills__grp"><b class="t" data-en="Supply chain &amp; operations" data-nl="Supply chain &amp; operations">Supply chain &amp; operations</b><div class="skills__list"><button class="sk" type="button" data-open="demandiq">Demand forecasting</button><button class="sk" type="button" data-open="demandiq">Inventory &amp; stockout risk</button><button class="sk" type="button" data-open="lumenops">Production performance (OEE)</button><button class="sk" type="button" data-open="patelmart">OTIF &amp; order fulfilment</button><button class="sk" type="button" data-open="lastmile">Delivery performance</button><button class="sk" type="button" data-open="commercial">Retail margin &amp; promotions</button></div></div>
+        <div class="skills__grp"><b class="t" data-en="Supply chain &amp; operations" data-nl="Supply chain &amp; operations">Supply chain &amp; operations</b><div class="skills__list"><button class="sk" type="button" data-open="demandiq">Demand forecasting</button><button class="sk" type="button" data-open="demandiq">Inventory &amp; stockout risk</button><button class="sk" type="button" data-open="supplier">Supplier performance &amp; OTIF</button><button class="sk" type="button" data-open="lumenops">Production performance (OEE)</button><button class="sk" type="button" data-open="patelmart">OTIF &amp; order fulfilment</button><button class="sk" type="button" data-open="lastmile">Delivery performance</button><button class="sk" type="button" data-open="commercial">Retail margin &amp; promotions</button></div></div>
         <div class="skills__grp"><b class="t" data-en="Business intelligence" data-nl="Business intelligence">Business intelligence</b><div class="skills__list"><button class="sk" type="button" data-open="demandiq">Power BI</button><button class="sk" type="button" data-open="bi360">DAX</button><button class="sk" type="button" data-open="salesfin">Power Query</button><button class="sk" type="button" data-open="salesfin">Excel &amp; Power Pivot</button></div></div>
         <div class="skills__grp"><b class="t" data-en="Data analytics" data-nl="Data-analyse">Data analytics</b><div class="skills__list"><button class="sk" type="button" data-open="sql">SQL</button><button class="sk" type="button" data-open="lumenops">Python (pandas)</button><button class="sk" type="button" data-open="demandiq">Forecasting (XGBoost, Prophet)</button><button class="sk" type="button" data-open="commercial">Statistical testing</button><button class="sk" type="button" data-open="fieldnotes">Data storytelling</button></div></div>
         <div class="skills__grp"><b class="t" data-en="Data platforms &amp; modelling" data-nl="Dataplatforms &amp; modellering">Data platforms &amp; modelling</b><div class="skills__list"><button class="sk" type="button" data-open="demandiq">PostgreSQL</button><button class="sk" type="button" data-open="lastmile">MySQL</button><button class="sk" type="button" data-open="lumenops">DuckDB + dbt</button><button class="sk" type="button" data-open="bi360">Star schema design</button></div></div>
@@ -549,11 +549,23 @@ const PROJECTS = [
     stack:['Python','DuckDB','dbt','SQL','Power BI','Jupyter'],
     desc:`<p><strong>LumenOps 360</strong> models a fictional Dutch OEM LED manufacturer (LumenTech BV, Eindhoven) from order intake to dispatch, to find where time, material and money are lost on the shop floor. It is built on my own production engineering experience.</p>
 <p>Five pain points: <strong>OEE (Overall Equipment Effectiveness) at 68.2%</strong> vs 85% world-class, on-time delivery at 80.6%, first-pass yield at 96.7% with an unstable process, staffing fill rate at 83.1%, and €127K a year in overtime. Industry context comes from Signify's 2024 Annual Report.</p>
-<p>A seeded Python generator creates 14 tables (~16,400 rows), loaded into DuckDB and transformed through <strong>27 dbt models with 61 passing tests</strong>. Output feeds a six-page Power BI dashboard and three Jupyter notebooks (EDA, SPC control charts, hypothesis tests).</p>
+<p>A seeded Python generator creates 22 tables, including an SAP-style supplier module, loaded into DuckDB and transformed through <strong>40 dbt models with 132 passing tests</strong>. Output feeds a seven-page Power BI dashboard and three Jupyter notebooks (EDA, SPC control charts, hypothesis tests).</p>
 <p>Largest finding: changeover shifts lose <strong>8.56 OEE points</strong> (€42,348 a month). Adding staffing and shift standardisation gives an upper-bound scenario of <strong>~€66,500 a month (~€798K a year)</strong>.</p>`,
     github:'https://github.com/HP85-NL/LumenOps-360',
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_lumenops360pdf-ugcPost-7470024768537198594-PhhN',
     youtube:'https://youtu.be/cirn6wvQV3I',
+    dashboard:'https://app.powerbi.com/view?r=eyJrIjoiODcwMWMyM2UtZmJlZC00Y2ZmLTgyNjEtOGJhODFiYmJiMzk3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9' },
+  { id:'supplier', page:'lumenops-360.html#supplier', domain:'electronics', tier:'ap', data:'sim', folder:'lumenops-supplier', slides:['thumb.png'],
+    title:'LumenOps 360: Supplier Scorecard', impact:'obs', 
+    hook:L('Which suppliers deliver usable parts on time?','Welke leveranciers leveren bruikbare onderdelen op tijd?'),
+    ans:L('Only 68.4% of delivery lines arrived on time and in full; 47% of spend sits with C-grade vendors.','Slechts 68,4% van de leverregels kwam op tijd en compleet binnen; 47% van de inkoop zit bij C-leveranciers.'),
+    kpi:'68.4%', kpiLabel:L('supplier OTIF vs a 95% target, across 8 vendors in a simulated LED factory','leveranciers-OTIF tegenover een doel van 95%, over 8 leveranciers in een gesimuleerde LED-fabriek'),
+    root:L('Builds on: raw-material intake at Techno Electromech','Bouwt voort op: grondstofontvangst bij Techno Electromech'),
+    stack:['dbt','DuckDB','SQL','Power BI','SAP S/4HANA-style data model (simulated)'],
+    desc:`<p>A supplier module for <strong>LumenOps 360</strong>: purchase-to-receipt data for 8 component vendors, modelled on SAP MM/QM tables (LFA1, EKKO, EKPO, EKET, MSEG, QALS). The data is simulated.</p>
+<p>OTIF is measured per delivery schedule line, on the quantity <strong>accepted after inspection</strong>. A weighted scorecard grades each vendor A, B or C on delivery, quality, lead-time stability and price.</p>
+<p><strong>Key findings:</strong> supplier OTIF of 68.4% against a 95% target; 47.3% of €6.3M component spend sits with C-grade vendors, which also cause €77K of the €109K rejected material.</p>`,
+    github:'https://github.com/HP85-NL/LumenOps-360/blob/main/docs/sap_procurement_module.md',
     dashboard:'https://app.powerbi.com/view?r=eyJrIjoiODcwMWMyM2UtZmJlZC00Y2ZmLTgyNjEtOGJhODFiYmJiMzk3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9' },
   { id:'demandiq', page:'demandiq-nl.html', domain:'fmcg', tier:'ap', data:'pub', dataNote:'Walmart M5 (Kaggle)', folder:'demandiq-nl', slides:['thumb.png','slide1.png','slide2.png','slide3.png'],
     title:'DemandIQ NL', impact:'est', 
@@ -663,7 +675,7 @@ const byId = id => PROJECTS.find(p => p.id === id);
 const STATIONS = [
   { id:'source', x:160, y:90, lab:'below', name:L('Supplier','Leverancier'), stage:'Source',
     q:L('Do the right materials arrive on time?','Komen de juiste materialen op tijd binnen?'),
-    projects:[], next:L('Coming next: Hoogland Zuivelcoöperatie, a dairy cooperative supply chain case.','Volgt binnenkort: Hoogland Zuivelcoöperatie, een supply chain-case voor een zuivelcoöperatie.'),
+    projects:['supplier'],
     job:L('<b>Work experience:</b> managed raw-material intake through to dispatch for a 30–40 operator unit · Techno Electromech','<b>Werkervaring:</b> beheerde grondstofontvangst tot verzending voor een afdeling van 30–40 operators · Techno Electromech') },
   { id:'make', x:480, y:90, lab:'below', name:L('Manufacturing','Productie'), stage:'Make',
     q:L('Where does the plant lose time, material and money?','Waar verliest de fabriek tijd, materiaal en geld?'),
@@ -730,7 +742,7 @@ const CAREER_CHIPS = [
   {x:560, y:310, bg:'#FBE7DE', fg:'#8F3412', t:L('Patel Delivers: 3,215 deliveries','Patel Delivers: 3.215 bezorgingen')}
 ];
 const KPI_CHIPS = [
-  {x:160, y:14, bg:'#FFFFFF', fg:'#5A6475', st:'#A9AFBA', dash:true, t:L('Coming next','Volgt binnenkort')},
+  {x:160, y:14, bg:'#FCE8E6', fg:'#8E1F1A', st:'#C9302C', t:L('OTIF 68.4% · target 95%','OTIF 68,4% · doel 95%')},
   {x:480, y:14, bg:'#FFF3DC', fg:'#7A4E05', st:'#C98A2B', t:L('OEE 68.2% · target 85%','OEE 68,2% · doel 85%')},
   {x:800, y:14, bg:'#E7F2EC', fg:'#2E6447', st:'#3F7D5C', t:L('€593K stock savings found','€593K voorraadbesparing gevonden')},
   {x:700, y:168, bg:'#FCE8E6', fg:'#8E1F1A', st:'#C9302C', t:L('OTIF 28.9% · target 70%','OTIF 28,9% · doel 70%')},

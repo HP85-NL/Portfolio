@@ -124,7 +124,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
       <a class="bar__cv" href="mailto:harshil.patel150@gmail.com?subject=CV%20request">Request CV</a>
     </div>
     <nav class="toc" aria-label="On this page">
-      <a href="#overview">Overview</a><a href="#problem">Business problem</a><a href="#data">Data</a><a href="#method">Method</a><a href="#findings">Findings</a><a href="#recommendations">Recommendations</a><a href="#impact">Impact &amp; assumptions</a><a href="#dashboard">Dashboard</a><a href="#technical">Technical</a><a href="#limitations">Limitations</a><a href="#evidence">Evidence</a>
+      <a href="#overview">Overview</a><a href="#problem">Business problem</a><a href="#data">Data</a><a href="#method">Method</a><a href="#findings">Findings</a><a href="#recommendations">Recommendations</a><a href="#impact">Impact &amp; assumptions</a><a href="#supplier">Supplier scorecard</a><a href="#dashboard">Dashboard</a><a href="#technical">Technical</a><a href="#limitations">Limitations</a><a href="#evidence">Evidence</a>
     </nav>
   </div>
 </header>
@@ -154,7 +154,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
   <h2>Overview</h2>
   <p><strong>Industry:</strong> contract (OEM) manufacturing of LED lighting for retail private labels.</p>
   <p><strong>Scenario:</strong> one plant, three assembly lines, two shifts, 30–40 operators. Orders run late, capacity is lost to changeovers and missing operators, and monthly reviews rely on separate Excel exports.</p>
-  <p><strong>Scope:</strong> 18 months of daily operations, from order intake through material requisition, production, quality control and dispatch, plus inbound supplier deliveries. Delivered as a dbt data model, three Jupyter notebooks, root-cause documents and a six-page Power BI dashboard.</p>
+  <p><strong>Scope:</strong> 18 months of daily operations, from order intake through material requisition, production, quality control and dispatch, plus inbound supplier deliveries. Delivered as a dbt data model, three Jupyter notebooks, root-cause documents and a seven-page Power BI dashboard, including an SAP-style <a href="#supplier">supplier scorecard</a>.</p>
   <p><strong>Why it matters to me:</strong> I ran this kind of floor. As Production Engineer and Operations Analyst at Techno Electromech I managed intake to dispatch for an LED unit, scaled output and cut defects. This project rebuilds that environment as data.</p>
 </section>
 
@@ -171,10 +171,10 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
     <tr><td>Source</td><td>Generated with a seeded Python script (pandas, NumPy, Faker; seed 42) using simulation parameters based on my production experience.</td></tr>
     <tr><td>Period</td><td>18 months of daily data, January 2023 to June 2024.</td></tr>
     <tr><td>Grain</td><td>Production per line, per shift, per day; one row per order, QC inspection, dispatch, material requisition and supplier delivery.</td></tr>
-    <tr><td>Volume</td><td>14 tables (dimensions plus daily operational records).</td></tr>
+    <tr><td>Volume</td><td>22 tables: 14 operations tables (dimensions plus daily records) and 8 SAP-style procurement tables (see <a href="#supplier">Supplier scorecard</a>).</td></tr>
     <tr><td>Key entities</td><td>Product, line, shift, customer, supplier, downtime reason, defect reason; production log, QC inspections, sales orders, dispatch, material requisitions, supplier deliveries.</td></tr>
-    <tr><td>Data model</td><td>DuckDB with dbt: 14 staging models, 7 intermediate models with the KPI logic, 6 mart models (one per dashboard page); 61 dbt tests.</td></tr>
-    <tr><td>Known limitations</td><td>The data is simulated, so effects found in it reflect the simulation's design. The generator script and raw CSV files are not yet in the public repository.</td></tr>
+    <tr><td>Data model</td><td>DuckDB with dbt: 22 staging models, 10 intermediate models with the KPI logic, 8 mart models; 132 dbt tests.</td></tr>
+    <tr><td>Known limitations</td><td>The data is simulated, so effects found in it reflect the simulation's design. The generator scripts and raw CSV files are in the public repository, so the analysis can be reproduced.</td></tr>
   </table></div>
 </section>
 
@@ -182,13 +182,13 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
   <h2>Method</h2>
   <div class="flow">
     <div><b>Generate</b>Simulate 18 months of plant operations from documented parameters.</div>
-    <div><b>Model and test</b>Load into DuckDB; build staging, KPI and mart layers in dbt with 61 tests.</div>
+    <div><b>Model and test</b>Load into DuckDB; build staging, KPI and mart layers in dbt with 132 tests.</div>
     <div><b>Explore</b>Profile every table; Pareto of downtime and defect reasons.</div>
     <div><b>Control charts</b>p-chart, X-bar/R and I-MR charts with Western Electric rules.</div>
     <div><b>Test causes</b>Five hypotheses with non-parametric tests and effect sizes.</div>
     <div><b>Root cause</b>5 Whys from late orders to scheduling; fishbone for housing damage.</div>
     <div><b>Size in euros</b>Convert OEE gaps to monthly output and revenue.</div>
-    <div><b>Report</b>Six-page Power BI dashboard on the dbt marts.</div>
+    <div><b>Report</b>Seven-page Power BI dashboard on the dbt marts.</div>
   </div>
   <p style="margin-top:12px">Frameworks used: Six Sigma DMAIC as the project structure, TPM Six Big Losses, Theory of Constraints, Lean wastes, statistical process control and root-cause analysis.</p>
 
@@ -289,9 +289,100 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
   </table></div>
 </section>
 
+<section id="supplier">
+  <h2>Supplier scorecard (SAP S/4HANA-style module)</h2>
+  <p><strong>Question.</strong> Which suppliers deliver usable parts on time, and what does the cheapest supplier really cost? The plant buys PCBs (printed circuit boards), LED chips, drivers, housings and optics from 8 vendors in China, Taiwan, Germany and the Netherlands.</p>
+  <p class="notice"><strong>SAP S/4HANA-style data model, simulated.</strong> The tables and field names mirror SAP MM (Materials Management) and QM (Quality Management). No SAP system was used, and the vendor behaviour was designed in the generator. The value is the method: mapping SAP tables, defining OTIF correctly and grading vendors on what a purchasing team would act on.</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">68.4%</div><div class="kpi__t">supplier OTIF across 1,080 delivery lines, against a 95% target</div></div>
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">47.3%</div><div class="kpi__t">of €6.3M component spend with C-grade vendors</div></div>
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">€109K</div><div class="kpi__t">of material rejected at goods receipt inspection</div></div>
+    <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">€30.6K</div><div class="kpi__t">paid above contract prices (purchase price variance)</div></div>
+  </div>
+
+  <h3>Data model</h3>
+  <div class="tbl"><table>
+    <tr><th style="width:170px">SAP table</th><th>Content</th></tr>
+    <tr><td>LFA1 · MARA · EINE</td><td>Vendor master, material master and contract prices per vendor and material</td></tr>
+    <tr><td>EKKO · EKPO · EKET</td><td>Purchase order header, item and delivery schedule line (promised date and quantity)</td></tr>
+    <tr><td>MSEG</td><td>Goods movements: 101 goods receipt, 122 return to vendor</td></tr>
+    <tr><td>QALS</td><td>Goods receipt inspection lots with accepted and rejected quantities</td></tr>
+  </table></div>
+  <p style="margin-top:10px;font-size:14px">Raw SAP fields are loaded as text and renamed in dbt staging (for example <code>LIFNR</code> → vendor, <code>EINDT</code> → promised date). Reconciliation tests prove that schedule lines, inspection lots and returns balance.</p>
+
+  <h3>KPI definitions</h3>
+  <div class="tbl"><table>
+    <tr><th style="width:210px">KPI</th><th>Definition</th></tr>
+    <tr><td>Supplier OTIF</td><td>Delivery lines on time <em>and</em> in full / delivery lines due. On time = first accepted goods arrive from 3 days early to 0 days late. In full = at least 98% of the quantity <strong>accepted after inspection</strong>, matching SAP's under-delivery tolerance.</td></tr>
+    <tr><td>Arrival spread</td><td>Standard deviation of (arrival date − promised date), in days</td></tr>
+    <tr><td>Rejection rate</td><td>Quantity rejected at inspection / quantity inspected</td></tr>
+    <tr><td>Purchase price variance</td><td>(Order price − contract price valid on the order date) × order quantity</td></tr>
+    <tr><td>Supplier score</td><td>40% OTIF + 30% quality + 15% lead-time stability + 15% price, each scored 0–100 on fixed targets. Grade A ≥ 80 preferred, B 60–79 monitor, C &lt; 60 improvement plan.</td></tr>
+  </table></div>
+
+  <h3>Findings</h3>
+  <div class="tbl"><table>
+    <tr><th>Vendor</th><th>Country</th><th>Score</th><th>Grade</th><th>OTIF</th><th>Rejection</th><th>Arrival spread</th></tr>
+    <tr><td>Taiwan SemiLED Corp</td><td>TW</td><td>95.2</td><td>A</td><td>91.2%</td><td>0.35%</td><td>1.4 days</td></tr>
+    <tr><td>Brabant Power Systems BV</td><td>NL</td><td>87.6</td><td>A</td><td>82.2%</td><td>0.25%</td><td>0.9 days</td></tr>
+    <tr><td>EuroBoard GmbH</td><td>DE</td><td>85.2</td><td>A</td><td>93.4%</td><td>1.96%</td><td>2.2 days</td></tr>
+    <tr><td>Twente Optiform Kunststoffen BV</td><td>NL</td><td>77.5</td><td>B</td><td>80.8%</td><td>1.34%</td><td>2.0 days</td></tr>
+    <tr><td>Ningbo AluCast Co</td><td>CN</td><td>42.2</td><td>C</td><td>59.7%</td><td>2.88%</td><td>4.5 days</td></tr>
+    <tr><td>ShenZhen CircuitPro Ltd</td><td>CN</td><td>40.2</td><td>C</td><td>53.2%</td><td>2.48%</td><td>3.3 days</td></tr>
+    <tr><td>Dongguan PowerDrive Electronics</td><td>CN</td><td>34.8</td><td>C</td><td>53.2%</td><td>1.98%</td><td>5.8 days</td></tr>
+    <tr><td>Guangdong OptoChip Co</td><td>CN</td><td>19.8</td><td>C</td><td>37.8%</td><td>4.05%</td><td>5.8 days</td></tr>
+  </table></div>
+
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>The cheapest vendors carry the most hidden cost</h3>
+    <p>The four C-grade vendors hold 47.3% of spend and cause €77K of the €109K rejected material and €24.5K of the €30.6K price overruns, mostly expedite and freight surcharges. The A-grade vendors are priced higher but deliver predictably.</p>
+  </div>
+  <div class="find">
+    <span class="imp imp-obs">Observed finding</span>
+    <h3>Measuring "in full" on accepted quantity changes the picture</h3>
+    <p>Counting only what passes inspection, Guangdong OptoChip's rejection rate doubles in 2024 (3.2% → 6.3%) and its score falls to 7.4 in 2024-Q1. A receipt-based OTIF would have hidden this.</p>
+  </div>
+
+  <h3>Recommendations</h3>
+  <div class="rec">
+    <h3 style="margin-top:0">1. Shift LED chip volume to the A-grade second source</h3>
+    <dl>
+      <dt>Who acts</dt><dd>Category buyer, electronics.</dd>
+      <dt>Decision</dt><dd>Move LED chip volume from Guangdong OptoChip to Taiwan SemiLED, already an approved source.</dd>
+      <dt>Trade-off</dt><dd>A higher unit price, against fewer line stops, returns and expedite costs.</dd>
+      <dt>How to monitor</dt><dd>Quarterly supplier score, OTIF and rejection rate.</dd>
+    </dl>
+  </div>
+  <div class="rec">
+    <h3 style="margin-top:0">2. Put Guangdong OptoChip on an improvement plan</h3>
+    <dl>
+      <dt>Who acts</dt><dd>Supplier quality engineer.</dd>
+      <dt>Decision</dt><dd>Request an 8D report on the 2024 quality decline and tighten incoming inspection until it recovers.</dd>
+      <dt>Trade-off</dt><dd>Inspection effort, against defects reaching the line.</dd>
+      <dt>How to monitor</dt><dd>Rejection rate and lot rejection rate per quarter.</dd>
+    </dl>
+  </div>
+  <div class="rec">
+    <h3 style="margin-top:0">3. Review safety stock for unpredictable vendors</h3>
+    <dl>
+      <dt>Who acts</dt><dd>Material planner.</dd>
+      <dt>Decision</dt><dd>Set safety stock by arrival spread: vendors above 4 days need more buffer, or a second source.</dd>
+      <dt>Trade-off</dt><dd>Working capital, against shortage risk on the bottleneck lines.</dd>
+      <dt>How to monitor</dt><dd>Arrival spread per vendor and shortage-related downtime.</dd>
+    </dl>
+  </div>
+
+  <div class="gal" style="grid-template-columns:1fr">
+    <figure><img src="assets/projects/lumenops-360/screens/supplier_scorecard.png" alt="Supplier scorecard page with OTIF cards, vendor grades, miss causes, quarterly heatmap and spend versus score" loading="lazy" width="1415" height="852"><figcaption><b>Supplier scorecard (Power BI page 7).</b> OTIF and spend cards, vendor grades, why delivery lines miss OTIF, score by quarter and spend against score.</figcaption></figure>
+  </div>
+  <p style="margin-top:10px;font-size:14px">Full method, SAP field mapping and limitations: <a href="https://github.com/HP85-NL/LumenOps-360/blob/main/docs/sap_procurement_module.md" target="_blank" rel="noopener">sap_procurement_module.md</a>.</p>
+</section>
+
 <section id="dashboard">
   <h2>Dashboard and walkthrough</h2>
-  <p>Six Power BI pages, each fed by one dbt mart. The live version opens in Power BI without signing in.</p>
+  <p>Seven Power BI pages, each fed by dbt marts. The live version opens in Power BI without signing in.</p>
   <div class="btns">
     <a class="btn primary" href="https://app.powerbi.com/view?r=eyJrIjoiODcwMWMyM2UtZmJlZC00Y2ZmLTgyNjEtOGJhODFiYmJiMzk3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener">Open the live dashboard</a>
     <a class="btn" href="https://youtu.be/cirn6wvQV3I" target="_blank" rel="noopener">Watch the video walkthrough</a>
@@ -311,7 +402,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
   <ul class="list">
     <li><strong>Storage:</strong> DuckDB, a file-based analytical database.</li>
     <li><strong>Transformation:</strong> dbt with three layers; all KPI logic sits in the intermediate models, so Power BI only visualises.</li>
-    <li><strong>Data quality:</strong> 61 dbt tests on the staging layer: unique and not-null keys, accepted values and relationships.</li>
+    <li><strong>Data quality:</strong> 132 dbt tests: unique and not-null keys, accepted values, relationships, and reconciliation tests for the supplier module.</li>
     <li><strong>Analysis:</strong> Jupyter with SciPy and statsmodels: EDA, control charts, hypothesis tests with effect sizes.</li>
     <li><strong>Reporting:</strong> Power BI Desktop over an ODBC connection to the DuckDB marts, with a custom theme.</li>
   </ul>
@@ -321,9 +412,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
   <h2>Limitations and next steps</h2>
   <ul class="list">
     <li><strong>Simulated data.</strong> The effects were shaped by the simulation design, so the statistical tests confirm patterns that were built in. The value is in the method, not in the specific numbers.</li>
-    <li><strong>Generator not yet published.</strong> The data generator and raw files are not in the repository, so the analysis cannot be reproduced from GitHub yet. Next step: publish them.</li>
-    <li><strong>The euro figure is an upper bound.</strong> Next step: apply each gap only to affected shifts, use contribution margin, and remove overlap between levers.</li>
-    <li><strong>Supplier analysis is descriptive.</strong> Next step: a purchasing and supplier performance module (planned as the portfolio's Supplier stop).</li>
+        <li><strong>The euro figure is an upper bound.</strong> Next step: apply each gap only to affected shifts, use contribution margin, and remove overlap between levers.</li>
+    <li><strong>Supplier scorecard uses designed patterns and small samples.</strong> 18 of 48 vendor-quarters have fewer than 20 delivery lines, so quarterly scores swing; the 18-month totals are more reliable. Price variance is measured at order level, without invoices.</li>
     <li><strong>Not independently audited.</strong> The code and calculations have not yet been reviewed by a third party.</li>
   </ul>
 </section>
@@ -336,6 +426,9 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
     <tr><td>KPI definitions</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/blob/main/docs/kpi_definitions.md" target="_blank" rel="noopener">kpi_definitions.md</a></td></tr>
     <tr><td>Methodology (DMAIC, TPM, TOC, Lean, SPC)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/blob/main/docs/methodology.md" target="_blank" rel="noopener">methodology.md</a></td></tr>
     <tr><td>Root cause: 5 Whys and fishbone</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/blob/main/docs/case_study_5_whys.md" target="_blank" rel="noopener">5 Whys</a> · <a href="https://github.com/HP85-NL/LumenOps-360/blob/main/docs/fishbone_housing_damage.md" target="_blank" rel="noopener">Fishbone</a></td></tr>
+    <tr><td>Supplier module: method, SAP field mapping, limitations</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/blob/main/docs/sap_procurement_module.md" target="_blank" rel="noopener">sap_procurement_module.md</a></td></tr>
+    <tr><td>Supplier scorecard model (OTIF, score, grades)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/blob/main/lumenops/models/marts/sap/mart_supplier_scorecard.sql" target="_blank" rel="noopener">mart_supplier_scorecard.sql</a></td></tr>
+    <tr><td>Data generators and raw data</td><td><span class="st st-ok">GitHub folder</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/tree/main/src" target="_blank" rel="noopener">src</a> · <a href="https://github.com/HP85-NL/LumenOps-360/tree/main/data/raw" target="_blank" rel="noopener">data/raw</a></td></tr>
     <tr><td>dbt models (staging, KPI logic, marts)</td><td><span class="st st-ok">GitHub folder</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/tree/main/lumenops/models" target="_blank" rel="noopener">lumenops/models</a></td></tr>
     <tr><td>Exploratory analysis</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/blob/main/notebooks/01_eda.ipynb" target="_blank" rel="noopener">01_eda.ipynb</a></td></tr>
     <tr><td>Control charts</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/LumenOps-360/blob/main/notebooks/02_spc_control_charts.ipynb" target="_blank" rel="noopener">02_spc_control_charts.ipynb</a></td></tr>
