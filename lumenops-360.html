@@ -90,6 +90,10 @@ code,.formula{font-family:var(--f-num);font-size:14px;color:var(--navy);backgrou
 .gal img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
 .gal figcaption{font-size:13px;padding:10px 12px}
 .gal figcaption b{color:var(--ink)}
+.embed{display:block;position:relative;width:100%;aspect-ratio:16/9.6;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.embed__note{font-size:13px;color:var(--ink-3);margin-top:6px}
+@media (max-width:760px){.embed{display:none}.embed__note{display:none}}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{display:inline-block;font-weight:600;font-size:14px;padding:10px 16px;border-radius:6px;text-decoration:none;border:1px solid var(--navy);color:var(--navy);background:#fff}
 .btn.primary{background:var(--navy);color:#fff}
@@ -382,7 +386,11 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
 
 <section id="dashboard">
   <h2>Dashboard and walkthrough</h2>
-  <p>Seven Power BI pages, each fed by dbt marts. The live version opens in Power BI without signing in.</p>
+  <p>Seven Power BI pages, each fed by dbt marts. Use the live dashboard below, or open it full screen in Power BI; no sign-in needed.</p>
+  <div class="embed">
+    <iframe title="LumenOps 360 live Power BI dashboard" src="https://app.powerbi.com/view?r=eyJrIjoiODcwMWMyM2UtZmJlZC00Y2ZmLTgyNjEtOGJhODFiYmJiMzk3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <p class="embed__note">Live dashboard on simulated data. On a phone, open it full screen or see the screenshots below.</p>
   <div class="btns">
     <a class="btn primary" href="https://app.powerbi.com/view?r=eyJrIjoiODcwMWMyM2UtZmJlZC00Y2ZmLTgyNjEtOGJhODFiYmJiMzk3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener">Open the live dashboard</a>
     <a class="btn" href="https://youtu.be/cirn6wvQV3I" target="_blank" rel="noopener">Watch the video walkthrough</a>
