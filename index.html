@@ -96,21 +96,30 @@ section.block{padding:72px 0 0}
 
 /* S-ROAD */
 .road{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px}
-.road svg{width:100%;height:auto;display:block}
-.st{cursor:pointer}
-.st .disc{transition:transform .2s;transform-box:fill-box;transform-origin:center}
-.st:hover .disc,.st:focus-visible .disc{transform:scale(1.08)}
-.st:focus{outline:none}
-.st:focus-visible .disc{stroke:var(--ember-btn);stroke-width:4}
+.flow{padding:6px 2px 2px}
+.flow__over{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:8px;min-height:112px;align-content:end;padding-bottom:16px}
+.flow__line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.flow__line::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:30px;height:3px;background:#F4A27F;border-radius:2px}
+.flow__line li{position:relative}
+.flow__line li:not(:last-child)::after{content:"";position:absolute;right:-5px;top:26px;width:9px;height:9px;border-top:2.5px solid #E05C2A;border-right:2.5px solid #E05C2A;transform:rotate(45deg)}
+.fs{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 4px;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
+.fs__disc{position:relative;z-index:1;width:60px;height:60px;border-radius:50%;background:var(--navy);border:3px solid var(--ember);display:grid;place-items:center;box-shadow:0 0 0 6px var(--card);transition:transform .2s}
+.fs__disc svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fs:hover .fs__disc{transform:scale(1.08)}
+.fs:focus{outline:none}.fs:focus-visible .fs__disc{outline:3px solid var(--ember-btn);outline-offset:3px}
+.fs__name{font-family:var(--f-head);font-weight:700;font-size:15px;color:var(--ink);text-align:center;line-height:1.2}
+.fs__stage{font-size:13px;color:var(--ink-3);margin-top:-5px}
+.band{margin:0 8px;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:600;line-height:1.3;text-align:center;border-bottom:3px solid}
+.kpi{grid-row:1;text-align:center;padding:0 6px}
+.kpi b{display:block;font-family:var(--f-num);font-weight:600;font-size:22px;line-height:1.1}
+.kpi span{display:block;font-size:12.5px;line-height:1.3;color:var(--ink-2);margin-top:4px}
 .road__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:2px 4px 6px}
 .road__cap{font-size:14px;color:var(--ink-2);flex:1 1 320px;margin:0}
 .road__cap b{color:var(--ink);font-weight:600}
 .road__switch{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--navy);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
 .road__switch:hover{background:var(--navy-2)}
 .road__switch[aria-pressed="true"]{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
-.chip-g{transform-box:fill-box;transform-origin:center bottom}
-@media (prefers-reduced-motion:no-preference){.chip-g.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.6)}to{opacity:1;transform:none}}
-.seg{stroke-dasharray:1600;animation:draw 1.1s ease-out both}@keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.6)}to{opacity:1;transform:none}}}
 .road__hint{font-size:13px;color:var(--ink-3);text-align:center;padding:4px 0 8px}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-3);margin-top:14px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -121,7 +130,8 @@ section.block{padding:72px 0 0}
 .station.flash{border-color:var(--ember);box-shadow:0 0 0 3px rgba(224,92,42,.18)}
 .station.next{background:transparent;border-style:dashed;border-color:var(--line-2)}
 .station__head{display:flex;align-items:center;gap:12px}
-.station__no{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--f-head);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.station__no{width:40px;height:40px;border-radius:50%;background:var(--navy);border:2px solid var(--ember);color:#fff;font-family:var(--f-head);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.station__no svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .station.next .station__no{background:var(--card);color:var(--ink-3);border:1.5px dashed #A9AFBA}
 .station__name{font-family:var(--f-head);font-weight:700;font-size:17px;line-height:1.2}
 .station__name small{display:block;font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--ink-3)}
@@ -351,16 +361,11 @@ section.block{padding:72px 0 0}
         <p class="road__cap" id="roadCap" aria-live="polite"></p>
         <button class="road__switch" id="roadSwitch" aria-pressed="false"></button>
       </div>
-      <svg viewBox="0 0 1000 450" role="img" aria-labelledby="roadT roadD" id="roadSvg">
-        <title id="roadT">Supply chain road</title>
-        <desc id="roadD">An S-shaped road with six stops: supplier, manufacturing, planning, order fulfilment, retail and last mile. One view shows where Harshil worked along the road; the other shows the key KPI he found at each stop. Select a stop to jump to its projects.</desc>
-        <g id="careerLayer" aria-hidden="true"></g>
-        <path d="M60 90 H860 C960 90 960 230 860 230 H140 C40 230 40 370 140 370 H940" fill="none" stroke="#E3E1DA" stroke-width="30" stroke-linecap="round" opacity=".9"/>
-        <path d="M60 90 H860 C960 90 960 230 860 230 H140 C40 230 40 370 140 370 H940" fill="none" stroke="#1C2B4A" stroke-width="2" stroke-dasharray="10 10"/>
-        <g id="roadStations"></g>
-        <g id="chipLayer"></g>
-      </svg>
-      <p class="road__hint t" data-en="Select a stop to jump to its projects" data-nl="Kies een stop om naar de projecten te gaan">Select a stop to jump to its projects</p>
+      <div class="flow" id="roadSvg" role="group" aria-label="Supply chain line with six stages: supplier, manufacturing, planning, order fulfilment, retail and last mile. Select a stage to jump to its projects.">
+        <div class="flow__over" id="chipLayer"></div>
+        <ol class="flow__line" id="roadStations"></ol>
+      </div>
+      <p class="road__hint t" data-en="Select a stage to jump to its projects" data-nl="Kies een stap om naar de projecten te gaan">Select a stage to jump to its projects</p>
     </div>
 
     <p class="proj-hint"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E05C2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 7-6 2-2 6z"/><path d="M13 13l6 6"/></svg><span class="t" data-en="Click any project to read the full case study: the business problem, data, findings, recommendations and evidence. Each headline number is labelled: observed finding, estimated opportunity or scenario." data-nl="Klik op een project voor de volledige case: het vraagstuk, de data, bevindingen, aanbevelingen en bewijs. Elk kerngetal heeft een label: waargenomen bevinding, geschatte kans of scenario.">Click any project to read the full case study: the business problem, data, findings, recommendations and evidence. Each headline number is labelled: observed finding, estimated opportunity or scenario.</span></p>
@@ -713,60 +718,47 @@ function projButton(p) {
     <span class="proj__meta"><span class="proj__name">${p.fn ? tr(p.fn) + ' · ' : ''}${p.title}</span>${domTag(p)}${p.tier==='si'?`<span class="tag si">${tr(TIER.si)}</span>`:''}<span class="tag${p.data==='own'?' own':''}">${tr(DATA[p.data])}</span><span class="proj__open">${p.fieldNotes ? tr(L('Read →','Lees →')) : (p.page ? tr(L('Read the case study →','Lees de case →')) : tr(L('View project →','Bekijk project →')))}</span></span>
   </${tag}>`;
 }
+const ICONS = {
+  source:'<rect x="5" y="9" width="18" height="14" rx="1.5"/><path d="M5 14h18M11 9v5M17 9v5M9 5l5-2 5 2"/>',
+  make:'<path d="M3 24V12l6 4v-4l6 4v-4l6 4V5h4v19z"/><path d="M8 20h2M14 20h2M20 20h2"/>',
+  plan:'<path d="M4 24h21"/><rect x="6" y="15" width="3.5" height="7"/><rect x="12" y="11" width="3.5" height="11"/><rect x="18" y="7" width="3.5" height="15"/><path d="M5 12l7-5 5 3 7-6"/>',
+  deliver:'<path d="M2 8h14v12H2zM16 12h5l4 4v4h-9z"/><circle cx="7" cy="21.5" r="2.3"/><circle cx="20" cy="21.5" r="2.3"/>',
+  sell:'<path d="M4 11l2-6h16l2 6M4 11h20v13H4zM4 11c0 2 2 3 3.4 3S10.6 13 10.6 11c0 2 1.8 3 3.4 3s3.4-1 3.4-3c0 2 1.6 3 3.3 3S24 13 24 11"/><path d="M11 24v-6h6v6"/>',
+  home:'<path d="M4 13L14 4l10 9M7 11v13h14V11"/><path d="M12 24v-6h4v6"/>'
+};
 function renderRoad() {
   const g = document.getElementById('roadStations');
-  g.innerHTML = STATIONS.map((s, i) => {
-    const has = s.projects.length > 0;
-    const disc = has
-      ? `<circle class="disc" cx="${s.x}" cy="${s.y}" r="26" fill="#1C2B4A" stroke="#E05C2A" stroke-width="3"/>`
-      : `<circle class="disc" cx="${s.x}" cy="${s.y}" r="26" fill="#FFFFFF" stroke="#A9AFBA" stroke-width="2" stroke-dasharray="5 4"/>`;
-    const num = `<text x="${s.x}" y="${s.y + 6}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="17" fill="${has ? '#FFFFFF' : '#5A6475'}">${i + 1}</text>`;
-    const label = `<text x="${s.x}" y="${s.y + 54}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="16" fill="#1C2B4A">${tr(s.name)}</text>
-      <text x="${s.x}" y="${s.y + 72}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#5A6475">${s.stage}${has ? ' · ' + s.projects.length + ' ' + tr(L(s.projects.length > 1 ? 'projects' : 'project', s.projects.length > 1 ? 'projecten' : 'project')) : ''}</text>`;
-    return `<g class="st" tabindex="0" role="button" data-id="${s.id}" aria-label="${i + 1}. ${tr(s.name)}, ${s.stage}">${disc}${num}${label}</g>`;
-  }).join('');
-  g.querySelectorAll('.st').forEach(el => {
-    const go = () => jumpTo(el.dataset.id);
-    el.addEventListener('click', go);
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  });
+  g.innerHTML = STATIONS.map((s, i) => `<li><button class="fs" type="button" data-id="${s.id}" aria-label="${i + 1}. ${tr(s.name)}, ${s.stage}">
+      <span class="fs__disc"><svg viewBox="0 0 28 28" aria-hidden="true">${ICONS[s.id]}</svg></span>
+      <span class="fs__name">${tr(s.name)}</span>
+      <span class="fs__stage">${s.stage} · ${s.projects.length} ${tr(L(s.projects.length > 1 ? 'projects' : 'project', s.projects.length > 1 ? 'projecten' : 'project'))}</span>
+    </button></li>`).join('');
+  g.querySelectorAll('.fs').forEach(el => el.addEventListener('click', () => jumpTo(el.dataset.id)));
 }
 
 /* ============ ROAD VIEWS: career + KPI flags ============ */
 let roadView = 'career', roadSeen = false;
-const CAREER_SEGS = [
-  {d:'M160 90 H860 C960 90 960 230 860 230 H700', c:'#3F7D5C'},
-  {d:'M740 90 H860 C960 90 960 230 860 230 H240', c:'#2F67C8'},
-  {d:'M480 370 H640', c:'#E05C2A'}
+const CAREER_BANDS = [
+  {row:1, from:1, to:5, bg:'#E7F2EC', fg:'#2E6447', st:'#3F7D5C', t:L('Techno Electromech: intake → production → dispatch','Techno Electromech: ontvangst → productie → verzending')},
+  {row:1, from:6, to:7, bg:'#FBE7DE', fg:'#8F3412', st:'#E05C2A', t:L('Patel Delivers: 3,215 deliveries','Patel Delivers: 3.215 bezorgingen')},
+  {row:2, from:3, to:4, bg:'#E6EEFB', fg:'#1F4F9E', st:'#2F67C8', t:L('Bever: demand forecasting and inventory','Bever: vraagvoorspelling en voorraad')},
+  {row:2, from:5, to:6, bg:'#E6EEFB', fg:'#1F4F9E', st:'#2F67C8', t:L('Bever: stock availability','Bever: voorraadbeschikbaarheid')}
 ];
-const CAREER_CHIPS = [
-  {x:320, y:14, bg:'#E7F2EC', fg:'#2E6447', t:L('Techno Electromech: intake → production → dispatch','Techno Electromech: ontvangst → productie → verzending')},
-  {x:800, y:14, bg:'#E6EEFB', fg:'#1F4F9E', t:L('Bever: demand forecasting and inventory','Bever: vraagvoorspelling en voorraad')},
-  {x:300, y:168, bg:'#E6EEFB', fg:'#1F4F9E', t:L('Bever: stock availability','Bever: voorraadbeschikbaarheid')},
-  {x:560, y:310, bg:'#FBE7DE', fg:'#8F3412', t:L('Patel Delivers: 3,215 deliveries','Patel Delivers: 3.215 bezorgingen')}
+const KPIS = [
+  {n:L('68.4%','68,4%'), fg:'#C9302C', t:L('OTIF · target 95%','OTIF · doel 95%')},
+  {n:L('68.2%','68,2%'), fg:'#B27410', t:L('OEE · target 85%','OEE · doel 85%')},
+  {n:L('€593K','€593K'), fg:'#3F7D5C', t:L('stock savings found','voorraadbesparing gevonden')},
+  {n:L('28.9%','28,9%'), fg:'#C9302C', t:L('OTIF · target 70%','OTIF · doel 70%')},
+  {n:L('€40.5M','€40,5M'), fg:'#B27410', t:L('margin lost to promotions','marge verloren aan acties')},
+  {n:L('50.1%','50,1%'), fg:'#C9302C', t:L('failed: customer not home','mislukt: klant niet thuis')}
 ];
-const KPI_CHIPS = [
-  {x:160, y:14, bg:'#FCE8E6', fg:'#8E1F1A', st:'#C9302C', t:L('OTIF 68.4% · target 95%','OTIF 68,4% · doel 95%')},
-  {x:480, y:14, bg:'#FFF3DC', fg:'#7A4E05', st:'#C98A2B', t:L('OEE 68.2% · target 85%','OEE 68,2% · doel 85%')},
-  {x:800, y:14, bg:'#E7F2EC', fg:'#2E6447', st:'#3F7D5C', t:L('€593K stock savings found','€593K voorraadbesparing gevonden')},
-  {x:700, y:168, bg:'#FCE8E6', fg:'#8E1F1A', st:'#C9302C', t:L('OTIF 28.9% · target 70%','OTIF 28,9% · doel 70%')},
-  {x:300, y:168, bg:'#FFF3DC', fg:'#7A4E05', st:'#C98A2B', t:L('€40.5M margin lost to promotions','€40,5M marge verloren aan acties')},
-  {x:560, y:310, bg:'#FCE8E6', fg:'#8E1F1A', st:'#C9302C', t:L('50.1% failed: customer not home','50,1% mislukt: klant niet thuis')}
-];
-function chipSvg(c, i, animate) {
-  const txt = tr(c.t), w = Math.round(txt.length * 7.1 + 30), x = c.x - w / 2;
-  return `<g class="chip-g${animate ? ' pop' : ''}" style="animation-delay:${animate ? i * 130 : 0}ms">
-    <rect x="${x}" y="${c.y}" width="${w}" height="28" rx="6" fill="${c.bg}" stroke="${c.st || c.bg}" stroke-width="1.5"${c.dash ? ' stroke-dasharray="4 3"' : ''}/>
-    <text x="${c.x}" y="${c.y + 19}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="13" fill="${c.fg}">${txt}</text></g>`;
-}
 function renderLayers(animate) {
   const career = roadView === 'career';
-  document.getElementById('careerLayer').innerHTML = career
-    ? CAREER_SEGS.map((sg, i) => `<path class="${animate ? 'seg' : ''}" style="animation-delay:${i * 150}ms" d="${sg.d}" fill="none" stroke="${sg.c}" stroke-width="46" stroke-linecap="round" opacity=".55"/>`).join('')
-    : '';
-  document.getElementById('chipLayer').innerHTML = (career ? CAREER_CHIPS : KPI_CHIPS).map((c, i) => chipSvg(c, i, animate)).join('');
+    document.getElementById('chipLayer').innerHTML = career
+    ? CAREER_BANDS.map((b, i) => `<div class="band${animate ? ' pop' : ''}" style="grid-row:${b.row};grid-column:${b.from} / ${b.to};background:${b.bg};color:${b.fg};border-color:${b.st}${animate ? ';animation-delay:' + i * 120 + 'ms' : ''}">${tr(b.t)}</div>`).join('')
+    : KPIS.map((k, i) => `<div class="kpi${animate ? ' pop' : ''}" style="grid-column:${i + 1}${animate ? ';animation-delay:' + i * 110 + 'ms' : ''}"><b style="color:${k.fg}">${tr(k.n)}</b><span>${tr(k.t)}</span></div>`).join('');
   document.getElementById('roadCap').innerHTML = career
-    ? tr(L('<b>My career on this road:</b> production and dispatch at Techno Electromech, demand forecasting and stock availability at Bever, and 3,215 deliveries of my own.','<b>Mijn loopbaan op deze weg:</b> productie en verzending bij Techno Electromech, vraagvoorspelling en voorraadbeschikbaarheid bij Bever, en 3.215 eigen bezorgingen.'))
+    ? tr(L('<b>My career along the chain:</b> production and dispatch at Techno Electromech, demand forecasting and stock availability at Bever, and 3,215 deliveries of my own.','<b>Mijn loopbaan langs de keten:</b> productie en verzending bij Techno Electromech, vraagvoorspelling en voorraadbeschikbaarheid bij Bever, en 3.215 eigen bezorgingen.'))
     : tr(L('<b>What I found with data:</b> the key number at each stop. Red is far off target, amber needs attention, green is a saving found.','<b>Wat ik met data vond:</b> het belangrijkste getal bij elke stop. Rood ligt ver van het doel, oranje vraagt aandacht, groen is een gevonden besparing.'));
   const sw = document.getElementById('roadSwitch');
   sw.textContent = career ? tr(L('See what I found with data →','Bekijk wat ik met data vond →')) : tr(L('← See my career','← Bekijk mijn loopbaan'));
@@ -783,7 +775,7 @@ function renderStations() {
   document.getElementById('stations').innerHTML = STATIONS.map((s, i) => {
     const has = s.projects.length > 0;
     return `<li class="station${has ? '' : ' next'}" id="st-${s.id}">
-      <div class="station__head"><span class="station__no">${i + 1}</span><span class="station__name">${tr(s.name)}<small>${s.stage}</small></span></div>
+      <div class="station__head"><span class="station__no" aria-hidden="true"><svg viewBox="0 0 28 28">${ICONS[s.id]}</svg></span><span class="station__name">${tr(s.name)}<small>${s.stage}</small></span></div>
       <p class="station__q">${tr(s.q)}</p>
       ${has ? s.projects.map(id => projButton(byId(id))).join('') : `<p class="next-note">${tr(s.next)}</p>`}
       <p class="job-proof">${tr(s.job)}</p>
