@@ -205,6 +205,9 @@ section.block{padding:72px 0 0}
 .tl__meta{font-size:13px;color:var(--ink-3)}
 .tl__role{margin-top:6px;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
 .tl__role span{font-family:var(--f-num);font-size:13px;color:var(--ink-3);font-weight:500}
+.tl__focus{font-style:normal;font-weight:500;color:var(--ink-2)}
+.tl__focus::before{content:"· ";color:var(--ink-3);margin-left:-8px}
+@media(max-width:720px){.tl__focus{flex-basis:100%}.tl__focus::before{content:none}}
 .tl__role.prev{font-weight:500;color:var(--ink-2);font-size:14px}
 .tl ul{margin:8px 0 0 18px;font-size:15px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px;max-width:760px}
 .tl li strong{color:var(--ink);font-weight:600}
@@ -416,7 +419,7 @@ section.block{padding:72px 0 0}
     <ol class="timeline">
       <li class="tl">
         <div class="tl__top"><h3 class="tl__org">Bever</h3><span class="tl__meta">Utrecht &amp; Amsterdam · 2023 – <span class="t" data-en="present" data-nl="heden">present</span></span></div>
-        <div class="tl__role">Sales Analyst <span>Oct 2023 – <span class="t" data-en="present" data-nl="heden">present</span></span></div>
+        <div class="tl__role">Sales Analyst<em class="tl__focus t" data-en="Retail operations: demand, replenishment and stock" data-nl="Retailoperaties: vraag, aanvulling en voorraad">Retail operations: demand, replenishment and stock</em> <span>Oct 2023 – <span class="t" data-en="present" data-nl="heden">present</span></span></div>
         <ul>
           <li class="t" data-en="Forecast store demand and plan inventory, aligning stock levels with sales targets." data-nl="Voorspel de vraag per winkel en plan voorraad, afgestemd op verkoopdoelen.">Forecast store demand and plan inventory, aligning stock levels with sales targets.</li>
           <li class="t" data-en="Confirm weekly store replenishments (twice weekly until 2026) of sold items, new products and refills, based on demand signals and the season." data-nl="Bevestig wekelijkse winkelaanvullingen (tot 2026 twee keer per week) van verkochte artikelen, nieuwe producten en aanvullingen, op basis van vraagsignalen en het seizoen.">Confirm weekly store replenishments (twice weekly until 2026) of sold items, new products and refills, based on demand signals and the season.</li>
