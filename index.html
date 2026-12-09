@@ -111,7 +111,23 @@ section.block{padding:72px 0 0}
 .flow{padding:6px 2px 2px}
 .flow__over{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:8px;min-height:112px;align-content:end;padding-bottom:16px}
 .flow__line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
-.flow__line::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:30px;height:3px;background:#F4A27F;border-radius:2px}
+.flow__line::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:30px;height:3px;background:repeating-linear-gradient(90deg,#A9AFBA 0 3px,transparent 3px 10px);border-radius:2px}
+.flow__prog{position:absolute;left:calc(100%/12);top:30px;height:3px;width:calc(100% - 100%/6);background:#F4A27F;border-radius:2px;pointer-events:none}
+.flow__parcel{position:absolute;top:16px;left:calc(100%/12);width:30px;height:30px;margin-left:-15px;border-radius:7px;background:var(--ember);display:grid;place-items:center;box-shadow:0 4px 10px rgba(224,92,42,.35);z-index:3;opacity:0;pointer-events:none}
+.flow__parcel svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fs__disc::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ember);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .flow.run .flow__prog{animation:prog 5s linear both}
+  .flow.run .flow__parcel{animation:parcel 5.3s linear both}
+  .flow.run .fs__disc{animation:lit .35s ease-out both;animation-delay:calc(var(--i) * 1s)}
+  .flow.run .fs__disc svg{animation:litIcon .35s ease-out both;animation-delay:calc(var(--i) * 1s)}
+  .flow.run .fs__disc::after{animation:ring .9s ease-out forwards;animation-delay:calc(var(--i) * 1s)}
+  @keyframes prog{from{width:0}to{width:calc(100% - 100%/6)}}
+  @keyframes parcel{0%{left:calc(100%/12);opacity:0}3%{opacity:1}94%{left:calc(100% - 100%/12);opacity:1}100%{left:calc(100% - 100%/12);opacity:0}}
+  @keyframes lit{from{background:#fff;border-color:#C9CDD6}to{background:var(--navy);border-color:var(--ember)}}
+  @keyframes litIcon{from{stroke:#A9AFBA}to{stroke:#fff}}
+  @keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+}
 .flow__line li{position:relative}
 .flow__line li:not(:last-child)::after{content:"";position:absolute;right:-5px;top:26px;width:9px;height:9px;border-top:2.5px solid #E05C2A;border-right:2.5px solid #E05C2A;transform:rotate(45deg)}
 .fs{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 4px;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
@@ -375,7 +391,8 @@ section.block{padding:72px 0 0}
       </div>
       <div class="flow" id="roadSvg" role="group" aria-label="Supply chain line with six stages: supplier, manufacturing, planning, order fulfilment, retail and last mile. Select a stage to jump to its projects.">
         <div class="flow__over" id="chipLayer"></div>
-        <ol class="flow__line" id="roadStations"></ol>
+        <div style="position:relative"><span class="flow__prog" aria-hidden="true"></span><span class="flow__parcel" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+        <ol class="flow__line" id="roadStations"></ol></div>
       </div>
       <p class="road__hint t" data-en="Select a stage to jump to its projects" data-nl="Kies een stap om naar de projecten te gaan">Select a stage to jump to its projects</p>
     </div>
@@ -745,7 +762,7 @@ const ICONS = {
 function renderRoad() {
   const g = document.getElementById('roadStations');
   g.innerHTML = STATIONS.map((s, i) => `<li><button class="fs" type="button" data-id="${s.id}" aria-label="${i + 1}. ${tr(s.name)}, ${s.stage}">
-      <span class="fs__disc"><svg viewBox="0 0 28 28" aria-hidden="true">${ICONS[s.id]}</svg></span>
+      <span class="fs__disc" style="--i:${i}"><svg viewBox="0 0 28 28" aria-hidden="true">${ICONS[s.id]}</svg></span>
       <span class="fs__name">${tr(s.name)}</span>
       <span class="fs__stage">${s.stage} · ${s.projects.length} ${tr(L(s.projects.length > 1 ? 'projects' : 'project', s.projects.length > 1 ? 'projecten' : 'project'))}</span>
     </button></li>`).join('');
@@ -780,9 +797,10 @@ function renderLayers(animate) {
   sw.textContent = career ? tr(L('See what I found with data →','Bekijk wat ik met data vond →')) : tr(L('← See my career','← Bekijk mijn loopbaan'));
   sw.setAttribute('aria-pressed', !career);
 }
-document.getElementById('roadSwitch').addEventListener('click', () => { roadView = roadView === 'career' ? 'kpi' : 'career'; renderLayers(true); });
+function playFlow() { const f = document.getElementById('roadSvg'); f.classList.remove('run'); void f.offsetWidth; f.classList.add('run'); }
+document.getElementById('roadSwitch').addEventListener('click', () => { roadView = roadView === 'career' ? 'kpi' : 'career'; renderLayers(true); playFlow(); });
 const roadObs = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting && !roadSeen) { roadSeen = true; renderLayers(true); roadObs.disconnect(); }
+  if (e.isIntersecting && !roadSeen) { roadSeen = true; renderLayers(true); playFlow(); roadObs.disconnect(); }
 }), { threshold: 0.35 });
 roadObs.observe(document.getElementById('roadSvg'));
 
