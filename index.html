@@ -353,7 +353,7 @@ section.block{padding:72px 0 0}
       </div>
       <svg viewBox="0 0 1000 450" role="img" aria-labelledby="roadT roadD" id="roadSvg">
         <title id="roadT">Supply chain road</title>
-        <desc id="roadD">An S-shaped road with six stops: supplier, manufacturing, warehouse, transport, store and last mile. One view shows where Harshil worked along the road; the other shows the key KPI he found at each stop. Select a stop to jump to its projects.</desc>
+        <desc id="roadD">An S-shaped road with six stops: supplier, manufacturing, planning, order fulfilment, retail and last mile. One view shows where Harshil worked along the road; the other shows the key KPI he found at each stop. Select a stop to jump to its projects.</desc>
         <g id="careerLayer" aria-hidden="true"></g>
         <path d="M60 90 H860 C960 90 960 230 860 230 H140 C40 230 40 370 140 370 H940" fill="none" stroke="#E3E1DA" stroke-width="30" stroke-linecap="round" opacity=".9"/>
         <path d="M60 90 H860 C960 90 960 230 860 230 H140 C40 230 40 370 140 370 H940" fill="none" stroke="#1C2B4A" stroke-width="2" stroke-dasharray="10 10"/>
@@ -544,7 +544,7 @@ const impTag = k => k ? `<span class="imp imp-${k}">${tr(IMPACT[k])}</span>` : '
 
 /* ============ PROJECTS ============ */
 const PROJECTS = [
-  { id:'lumenops', page:'lumenops-360.html', domain:'electronics', tier:'ap', data:'sim', folder:'lumenops-360', slides:['thumb.png','slide1.png','slide2.png'],
+  { id:'lumenops', fn:L('Production & OEE Analytics','Productie- en OEE-analyse'), page:'lumenops-360.html', domain:'electronics', tier:'ap', data:'sim', folder:'lumenops-360', slides:['thumb.png','slide1.png','slide2.png'],
     title:'LumenOps 360', impact:'sc', 
     hook:L('Where does a factory lose its capacity?','Waar verliest een fabriek haar capaciteit?'),
     ans:L('Mostly at changeovers: worth up to ~€798K a year in this simulated plant.','Vooral bij omstellingen: tot ~€798K per jaar waard in deze gesimuleerde fabriek.'),
@@ -559,8 +559,8 @@ const PROJECTS = [
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_lumenops360pdf-ugcPost-7470024768537198594-PhhN',
     youtube:'https://youtu.be/cirn6wvQV3I',
     dashboard:'https://app.powerbi.com/view?r=eyJrIjoiODcwMWMyM2UtZmJlZC00Y2ZmLTgyNjEtOGJhODFiYmJiMzk3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9' },
-  { id:'supplier', page:'lumenops-supplier.html', domain:'electronics', tier:'ap', data:'sim', folder:'lumenops-supplier', slides:['thumb.png'],
-    title:'LumenOps 360: Supplier Scorecard', impact:'obs', 
+  { id:'supplier', fn:L('Supplier Performance Analytics','Analyse leveranciersprestaties'), page:'lumenops-supplier.html', domain:'electronics', tier:'ap', data:'sim', folder:'lumenops-supplier', slides:['thumb.png'],
+    title:'LumenOps 360 Supplier Scorecard', impact:'obs', 
     hook:L('Which suppliers deliver usable parts on time?','Welke leveranciers leveren bruikbare onderdelen op tijd?'),
     ans:L('Only 68.4% of delivery lines arrived on time and in full; 47% of spend sits with C-grade vendors.','Slechts 68,4% van de leverregels kwam op tijd en compleet binnen; 47% van de inkoop zit bij C-leveranciers.'),
     kpi:'68.4%', kpiLabel:L('supplier OTIF vs a 95% target, across 8 vendors in a simulated LED factory','leveranciers-OTIF tegenover een doel van 95%, over 8 leveranciers in een gesimuleerde LED-fabriek'),
@@ -571,7 +571,7 @@ const PROJECTS = [
 <p><strong>Key findings:</strong> supplier OTIF of 68.4% against a 95% target; 47.3% of €6.3M component spend sits with C-grade vendors, which also cause €77K of the €109K rejected material.</p>`,
     github:'https://github.com/HP85-NL/LumenOps-360/blob/main/docs/sap_procurement_module.md',
     dashboard:'https://app.powerbi.com/view?r=eyJrIjoiODcwMWMyM2UtZmJlZC00Y2ZmLTgyNjEtOGJhODFiYmJiMzk3IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9' },
-  { id:'demandiq', page:'demandiq-nl.html', domain:'fmcg', tier:'ap', data:'pub', dataNote:'Walmart M5 (Kaggle)', folder:'demandiq-nl', slides:['thumb.png','slide1.png','slide2.png','slide3.png'],
+  { id:'demandiq', fn:L('Demand & Inventory Planning','Vraag- en voorraadplanning'), page:'demandiq-nl.html', domain:'fmcg', tier:'ap', data:'pub', dataNote:'Walmart M5 (Kaggle)', folder:'demandiq-nl', slides:['thumb.png','slide1.png','slide2.png','slide3.png'],
     title:'DemandIQ NL', impact:'est', 
     hook:L('How much stock is too much?','Hoeveel voorraad is te veel?'),
     ans:L('€593K a year too much, across 23,311 product-store combinations.','€593K per jaar te veel, over 23.311 product-winkelcombinaties.'),
@@ -585,8 +585,8 @@ const PROJECTS = [
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_demandiqnllinkedinpdf-activity-7455141627809079296-o15q',
     youtube:'https://youtu.be/gM0MevjftUg',
     dashboard:'https://app.powerbi.com/view?r=eyJrIjoiMmIyY2MxYjUtZjhkYS00MTcxLWIzYzMtM2Q0N2E4Mzk2YjRkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9' },
-  { id:'lastmile', page:'last-mile-delivery.html', domain:'ecom', tier:'ap', data:'sim', folder:'last-mile-co2', slides:['thumb.png','slide1.png','slide2.png'],
-    title:'Last-Mile Delivery Analytics', impact:'obs', 
+  { id:'lastmile', fn:L('Last-Mile Delivery Analytics','Analyse laatste kilometer'), page:'last-mile-delivery.html', domain:'ecom', tier:'ap', data:'sim', folder:'last-mile-co2', slides:['thumb.png','slide1.png','slide2.png'],
+    title:'SwiftRoute NL', impact:'obs', 
     hook:L('Why do half of all failed deliveries fail?','Waarom mislukt de helft van alle mislukte bezorgingen?'),
     ans:L('Nobody was home. It is a scheduling problem, not a driver problem.','Er was niemand thuis. Het is een planningsprobleem, geen chauffeursprobleem.'),
     kpi:'50.1%', kpiLabel:L('of failures: customer not home','van mislukkingen: klant niet thuis'),
@@ -599,8 +599,8 @@ const PROJECTS = [
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_lastmile-delivery-analysis-in-netherlandpptx-activity-7447176549742718977-Mjtd',
     youtube:'https://youtu.be/ycfmIJZhGf8',
     dashboard:'https://app.powerbi.com/view?r=eyJrIjoiNTM0NzhjZDAtNGY1NS00MzRmLWFjMDItNzg3OTJiYzcwNjg1IiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9' },
-  { id:'patelmart', page:'patel-mart.html', domain:'fmcg', tier:'ap', data:'course', dataNote:'Codebasics challenge', folder:'supply-chain-ai', slides:['thumb.png','slide1.png','slide2.png','slide3.png'],
-    title:'AI in Supply Chain: Patel Mart', impact:'obs', 
+  { id:'patelmart', fn:L('Order Fulfilment Analytics','Analyse orderafhandeling'), page:'patel-mart.html', domain:'fmcg', tier:'ap', data:'course', dataNote:'Codebasics challenge', folder:'supply-chain-ai', slides:['thumb.png','slide1.png','slide2.png','slide3.png'],
+    title:'Patel Mart', impact:'obs', 
     hook:L('How on-time is "on time"?','Hoe op tijd is "op tijd"?'),
     ans:L('Only 28.9% of orders arrived on time and in full (OTIF).','Slechts 28,9% van de orders kwam op tijd en compleet aan (OTIF).'),
     kpi:'28.9%', kpiLabel:L('OTIF vs a 70%+ benchmark','OTIF tegenover een benchmark van 70%+'),
@@ -611,8 +611,8 @@ const PROJECTS = [
     github:'https://github.com/HP85-NL/Supply-chain-intelligence-',
     linkedin:'https://www.linkedin.com/posts/harshil-patel-188b2274_ai-in-supplychain-activity-7452248531622588417-aTZN',
     youtube:'https://youtu.be/DSeFxvGSeaQ' },
-  { id:'commercial', page:'hoogland-commercial.html', domain:'fashion', tier:'ap', data:'sim', folder:'commercial-performance-diagnostic', slides:['thumb.png','Slide1.png','slide2.png','slide3.png'],
-    title:'Hoogland Commercial Diagnostic', impact:'obs', 
+  { id:'commercial', fn:L('Commercial Analytics','Commerciële analyse'), page:'hoogland-commercial.html', domain:'fashion', tier:'ap', data:'sim', folder:'commercial-performance-diagnostic', slides:['thumb.png','Slide1.png','slide2.png','slide3.png'],
+    title:'Hoogland', impact:'obs', 
     hook:L('Can promotions lose money?','Kunnen acties geld kosten?'),
     ans:L('All 18 campaigns ran below the average margin: €40.5M less margin, in this simulated retailer.','Alle 18 acties zaten onder de gemiddelde marge: €40,5M minder marge, bij deze gesimuleerde retailer.'),
     kpi:'€40.5M', kpiLabel:L('less margin on campaign sales than at the average margin rate, in a simulated 55-store retailer','minder marge op actieverkopen dan tegen de gemiddelde marge, bij een gesimuleerde retailer met 55 winkels'),
@@ -685,19 +685,19 @@ const STATIONS = [
     q:L('Where does the plant lose time, material and money?','Waar verliest de fabriek tijd, materiaal en geld?'),
     projects:['lumenops'],
     job:L('<b>Work experience:</b> defects cut from 3.5% to under 2.5%; output scaled 8× · Techno Electromech','<b>Werkervaring:</b> fouten verlaagd van 3,5% naar onder 2,5%; output 8× opgeschaald · Techno Electromech') },
-  { id:'plan', x:800, y:90, lab:'below', name:L('Warehouse','Magazijn'), stage:'Plan',
+  { id:'plan', x:800, y:90, lab:'below', name:L('Planning','Planning'), stage:'Plan',
     q:L('How much stock should we hold, and where?','Hoeveel voorraad houden we aan, en waar?'),
     projects:['demandiq'],
     job:L('<b>Work experience:</b> forecasting store demand and planning inventory · Bever','<b>Werkervaring:</b> vraagvoorspelling en voorraadplanning per winkel · Bever') },
-  { id:'deliver', x:700, y:230, lab:'below', name:L('Transport','Transport'), stage:'Deliver',
+  { id:'deliver', x:700, y:230, lab:'below', name:L('Order fulfilment','Orderafhandeling'), stage:'Deliver',
     q:L('Do orders arrive on time and in full?','Komen orders op tijd en compleet aan?'),
     projects:['patelmart'],
     job:L('<b>Work experience:</b> order-to-dispatch lead time cut by 2 days · Techno Electromech','<b>Werkervaring:</b> doorlooptijd van order tot verzending 2 dagen korter · Techno Electromech') },
-  { id:'sell', x:300, y:230, lab:'below', name:L('Store','Winkel'), stage:'Retail',
+  { id:'sell', x:300, y:230, lab:'below', name:L('Retail','Retail'), stage:'Sell',
     q:L('Where does commercial value leak?','Waar lekt commerciële waarde weg?'),
     projects:['commercial'],
     job:L("<b>Work experience:</b> stock availability, sourcing from the warehouse so customers don't leave empty-handed; conversion rate from 6–9% to over 20% · Bever","<b>Werkervaring:</b> voorraadbeschikbaarheid, artikelen uit het magazijn halen zodat klanten niet met lege handen vertrekken; conversieratio van 6–9% naar meer dan 20% · Bever") },
-  { id:'home', x:560, y:370, lab:'below', name:L('Last mile','Laatste kilometer'), stage:'Customer delivery',
+  { id:'home', x:560, y:370, lab:'below', name:L('Last mile','Laatste kilometer'), stage:'Deliver',
     q:L('What does the last mile really cost?','Wat kost de laatste kilometer echt?'),
     projects:['lastmile','fieldnotes'],
     job:L('<b>Work experience:</b> my own Uber Eats deliveries in Apeldoorn, Amersfoort and Utrecht · Patel Delivers','<b>Werkervaring:</b> mijn eigen Uber Eats-bezorgingen in Apeldoorn, Amersfoort en Utrecht · Patel Delivers') }
@@ -710,7 +710,7 @@ function projButton(p) {
   return `<${tag} class="proj" data-id="${p.id}" ${attr}>
     ${impTag(p.impact)}<span class="proj__hook" style="display:block">${tr(p.hook)}</span>
     <span class="proj__ans" style="display:block">${tr(p.ans)}</span>
-    <span class="proj__meta"><span class="proj__name">${p.title}</span>${domTag(p)}${p.tier==='si'?`<span class="tag si">${tr(TIER.si)}</span>`:''}<span class="tag${p.data==='own'?' own':''}">${tr(DATA[p.data])}</span><span class="proj__open">${p.fieldNotes ? tr(L('Read →','Lees →')) : (p.page ? tr(L('Read the case study →','Lees de case →')) : tr(L('View project →','Bekijk project →')))}</span></span>
+    <span class="proj__meta"><span class="proj__name">${p.fn ? tr(p.fn) + ' · ' : ''}${p.title}</span>${domTag(p)}${p.tier==='si'?`<span class="tag si">${tr(TIER.si)}</span>`:''}<span class="tag${p.data==='own'?' own':''}">${tr(DATA[p.data])}</span><span class="proj__open">${p.fieldNotes ? tr(L('Read →','Lees →')) : (p.page ? tr(L('Read the case study →','Lees de case →')) : tr(L('View project →','Bekijk project →')))}</span></span>
   </${tag}>`;
 }
 function renderRoad() {
