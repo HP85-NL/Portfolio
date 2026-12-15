@@ -177,6 +177,23 @@ section.block{padding:72px 0 0}
 .proj:hover{border-color:var(--navy);background:#fff}
 .proj__hook{font-family:var(--f-head);font-weight:700;font-size:15px;line-height:1.35}
 .proj__ans{font-size:14px;color:var(--ink-2);margin-top:3px}
+.ch{display:block;margin:12px 0 2px;padding:11px 12px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.ch__t{display:block;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.4;margin-bottom:8px}
+.ch__r{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center;min-height:20px;font-size:12px;line-height:1.25;color:var(--ink-2)}
+.ch__b{display:flex;align-items:center;gap:6px;min-width:0}
+.ch__b i{display:block;height:12px;border-radius:0 4px 4px 0;background:#8391A8;flex:none}
+.ch__b b{font-family:var(--f-num);font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap}
+.ch__r.hi i,.ch__c.hi i{background:var(--ember)}
+.ch__r.hi{color:var(--ink);font-weight:600}.ch__r.hi b{font-weight:700}
+.ch__cols{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;height:96px;align-items:end;border-bottom:1px solid var(--line-2)}
+.ch__c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.ch__c b{font-family:var(--f-num);font-size:11px;font-weight:500;color:var(--ink);line-height:16px}
+.ch__c.hi b{font-weight:700}
+.ch__c i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:#8391A8}
+.station--wide{grid-column:1/-1}
+@media(min-width:800px){.station--wide .proj{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;grid-template-rows:auto auto auto 1fr}.station--wide .proj>*{grid-column:1}.station--wide .ch{grid-column:2;grid-row:1/-1;margin:0}.station--wide .proj__meta{align-self:end}}
+.ch__g{display:grid;gap:8px;margin-top:4px;font-size:11px;color:var(--ink-2);text-align:center}
+.ch__g span{border-top:2px solid #8391A8;padding-top:3px}.ch__g span.hi{border-color:var(--ember);font-weight:600;color:var(--ink)}
 .proj__meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:12px;color:var(--ink-3)}
 .proj__name{font-weight:600;color:var(--ink)}
 .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--ink-2)}
@@ -790,12 +807,30 @@ const STATIONS = [
 ];
 const LAYER = ['bi360','sql','salesfin'];
 
+/* Card charts: every value is published in that project's case study, dashboard or chapter */
+const CHARTS = {
+  supplier:{ t:L('On time and in full per vendor, % of delivery lines (target 95%)','Op tijd en compleet per leverancier, % van leverregels (doel 95%)'), cols:[[93.4],[91.2],[82.2],[80.8],[59.7,1],[53.2,1],[53.2,1],[37.8,1]], max:100,
+    groups:[[4,L('Grade A and B','Klasse A en B')],[4,L('Grade C','Klasse C'),1]] },
+  lumenops:{ t:L('OEE points lost per cause','Verloren OEE-punten per oorzaak'), rows:[[L('Changeovers','Omstellingen'),8.6,1],[L('Understaffing','Onderbezetting'),3.3],[L('Evening shift','Avonddienst'),1.6]], max:8.6, d:1 },
+  demandiq:{ t:L('Average safety stock per product and store, units','Gemiddelde veiligheidsvoorraad per product en winkel, stuks'), rows:[[L('14-day rule','14-dagenregel'),34,1],[L('Tailored','Op maat'),5.5]], max:34, d:0 },
+  patelmart:{ t:L('Share of orders, %','Aandeel van de orders, %'), rows:[[L('On time','Op tijd'),59.2],[L('In full','Compleet'),52.9],[L('Both (OTIF)','Beide (OTIF)'),28.9,1]], max:100, d:1, u:'%' },
+  commercial:{ t:L('Less margin than average, € million','Minder marge dan gemiddeld, € miljoen'), rows:[[L('Seasonal','Seizoen'),19.5,1],[L('Clearance','Uitverkoop'),11.5],[L('Black Friday','Black Friday'),5.5],[L('Gifting','Cadeaus'),4.0]], max:19.5, d:1, p:'€', u:'M' },
+  lastmile:{ t:L('Reasons for failed deliveries, %','Redenen voor mislukte bezorgingen, %'), rows:[[L('Not home','Niet thuis'),50.1,1],[L('Access issue','Geen toegang'),18.3],[L('Wrong address','Verkeerd adres'),15.3],[L('Damaged','Beschadigd'),8.9],[L('Refused','Geweigerd'),7.4]], max:50.1, d:1, u:'%' },
+  fieldnotes:{ t:L('What I was paid for, before deductions','Waarvoor ik betaald werd, vóór inhoudingen'), rows:[[L('Pickup','Ophalen'),8100,1],[L('Distance','Afstand'),6326],[L('Drop-off','Afleveren'),3213],[L('Surge bonus','Piekbonus'),2351],[L('Tips','Fooien'),906]], max:8100, d:0, p:'€' }
+};
+const nf = (v, d) => v.toLocaleString(currentLang === 'nl' ? 'nl-NL' : 'en-GB', {minimumFractionDigits:d, maximumFractionDigits:d});
+function cardChart(id) {
+  const c = CHARTS[id]; if (!c) return '';
+  if (c.cols) return `<span class="ch"><span class="ch__t">${tr(c.t)}</span><span class="ch__cols">${c.cols.map(([v,h]) => `<span class="ch__c${h?' hi':''}"><b>${nf(v,0)}</b><i style="height:${v/c.max*78}%"></i></span>`).join('')}</span><span class="ch__g" style="grid-template-columns:${c.groups.map(g=>g[0]+'fr').join(' ')}">${c.groups.map(g => `<span class="${g[2]?'hi':''}">${tr(g[1])}</span>`).join('')}</span></span>`;
+  return `<span class="ch"><span class="ch__t">${tr(c.t)}</span>${c.rows.map(([l,v,h]) => `<span class="ch__r${h?' hi':''}"><span>${tr(l)}</span><span class="ch__b"><i style="width:calc((100% - 58px) * ${(v/c.max).toFixed(3)})"></i><b>${c.p||''}${nf(v, v%1 ? 1 : (c.d||0))}${c.u||''}</b></span></span>`).join('')}</span>`;
+}
 function projButton(p) {
   const tag = p.page ? 'a' : 'button';
   const attr = p.page ? `href="${p.page}"` : 'type="button"';
   return `<${tag} class="proj" data-id="${p.id}" ${attr}>
     ${impTag(p.impact)}<span class="proj__hook" style="display:block">${tr(p.hook)}</span>
     <span class="proj__ans" style="display:block">${tr(p.ans)}</span>
+    ${cardChart(p.id)}
     <span class="proj__meta"><span class="proj__name">${p.fn ? tr(p.fn) + ' · ' : ''}${p.title}</span>${domTag(p)}${p.tier==='si'?`<span class="tag si">${tr(TIER.si)}</span>`:''}<span class="tag${p.data==='own'?' own':''}">${tr(DATA[p.data])}</span><span class="proj__open">${p.fieldNotes ? tr(L('Read →','Lees →')) : (p.page ? tr(L('Read the case study →','Lees de case →')) : tr(L('View project →','Bekijk project →')))}</span></span>
   </${tag}>`;
 }
@@ -858,11 +893,13 @@ function renderStations() {
     const has = s.projects.length > 0;
     return `<li class="station${has ? '' : ' next'}" id="st-${s.id}">
       <div class="station__head"><span class="station__no" aria-hidden="true"><svg viewBox="0 0 28 28">${ICONS[s.id]}</svg></span><span class="station__name">${tr(s.name)}<small>${s.stage}</small></span></div>
-      <p class="station__q">${tr(s.q)}</p>
-      ${has ? s.projects.map(id => projButton(byId(id))).join('') : `<p class="next-note">${tr(s.next)}</p>`}
+      ${has ? s.projects.filter(id => id !== 'fieldnotes').map(id => projButton(byId(id))).join('') : `<p class="next-note">${tr(s.next)}</p>`}
       <p class="job-proof">${tr(s.job)}</p>
     </li>`;
-  }).join('');
+  }).join('') + `<li class="station station--wide">
+      <div class="station__head"><span class="station__no" aria-hidden="true"><svg viewBox="0 0 28 28">${ICONS.home}</svg></span><span class="station__name">${tr(L('Last mile: my own deliveries','Laatste kilometer: mijn eigen bezorgingen'))}<small>${tr(L('Deliver · real data','Deliver · echte data'))}</small></span></div>
+      ${projButton(byId('fieldnotes'))}
+    </li>`;
   document.getElementById('layerGrid').innerHTML = LAYER.map(id => projButton(byId(id))).join('');
   document.querySelectorAll('button.proj').forEach(b => b.addEventListener('click', () => openModal(byId(b.dataset.id))));
 }
