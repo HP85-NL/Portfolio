@@ -144,7 +144,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
 <div class="head">
   <p class="eyebrow">Case study · Retail and commercial analytics</p>
   <h1>Hoogland Commercial Diagnostic: where does a growing retailer lose margin?</h1>
-  <p class="sub">A commercial diagnostic of a simulated Dutch outdoor retailer with 55 stores: six hypotheses on promotions, store performance, assortment, loyalty, weather and online sales, each tested in Python and shown in a six-page dashboard.</p>
+  <p class="sub">A commercial diagnostic of a simulated Dutch outdoor retailer with 54 stores and a web shop: six hypotheses on promotions, store performance, assortment, loyalty, weather and online sales, each tested in Python and shown in a six-page dashboard.</p>
   <div class="tags">
     <span class="tag navy">Fashion &amp; outdoor retail</span>
     <span class="tag">Simulated data</span>
@@ -163,9 +163,9 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
 <section id="overview">
   <h2>Overview</h2>
   <p><strong>Industry:</strong> specialist outdoor and sports retail, stores plus web shop.</p>
-  <p><strong>Scenario:</strong> 55 stores (city centre, regional, suburban and outlet) and an online channel, €379M net revenue over 2024–2025, 620 products and 80,000 loyalty members. Revenue grows, so management assumes the business is healthy; nobody checks whether promotions, stores and the range actually earn their keep.</p>
+  <p><strong>Scenario:</strong> 54 stores (city centre, regional, suburban and outlet) and a web shop, €379M net revenue over 2024–2025, 620 products and 80,000 loyalty members. Revenue grows, so management assumes the business is healthy; nobody checks whether promotions, stores and the range actually earn their keep.</p>
   <p><strong>Scope:</strong> a governed data warehouse, a dashboard with one page per business question, and six hypotheses tested in a Jupyter notebook. Each finding is written up as claim, method, result, euro impact and recommendation.</p>
-  <p><strong>Why it matters to me:</strong> I have worked in Dutch outdoor retail at Bever since 2021, most recently as Sales Analyst. These are the questions I see on the shop floor: are promotions worth it, which stores and products deserve stock, and who are the customers worth keeping.</p>
+  <p><strong>Why it matters to me:</strong> I work in Dutch outdoor retail, as Sales Analyst at Bever. These are the questions I see on the shop floor: are promotions worth it, which stores and products deserve stock, and who are the customers worth keeping.</p>
 </section>
 
 <section id="problem">
@@ -181,7 +181,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
     <tr><td>Source</td><td>Generated with Python scripts (in the repository's <code>data_generator</code> folder, with a fixed random seed and validation scripts).</td></tr>
     <tr><td>Period</td><td>January 2024 to December 2025.</td></tr>
     <tr><td>Grain</td><td>Sales per transaction line; stock per store, product and week; weather per store and day; one row per customer, campaign, store and product.</td></tr>
-    <tr><td>Volume</td><td>13 source files, about 2.3 million rows: 55 stores, 620 products, 80,000 loyalty members, 18 campaigns.</td></tr>
+    <tr><td>Volume</td><td>13 source files, about 2.3 million rows: 54 stores and a web shop, 620 products, 80,000 loyalty members, 18 campaigns.</td></tr>
     <tr><td>Key entities</td><td>Store, product, brand, customer, campaign, date; sales, returns, stock, supply orders, store traffic and daily weather.</td></tr>
     <tr><td>Data model</td><td>DuckDB with dbt in three layers: 13 staging models, 5 intermediate models with the business logic, 5 marts (one per dashboard page). Totals were reconciled between source files, dbt and Power BI.</td></tr>
     <tr><td>Known limitations</td><td>Simulated data, so the patterns reflect the generator's design. Source files and the database are not in the repository; they can be regenerated with the scripts. No automated dbt tests are set up yet.</td></tr>

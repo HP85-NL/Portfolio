@@ -661,7 +661,7 @@ const PROJECTS = [
     title:'DemandIQ NL', impact:'est', 
     hook:L('How much stock is too much?','Hoeveel voorraad is te veel?'),
     ans:L('€593K a year too much, across 23,311 product-store combinations.','€593K per jaar te veel, over 23.311 product-winkelcombinaties.'),
-    kpi:'€593K', kpiLabel:L('projected holding-cost savings a year','verwachte besparing op voorraadkosten per jaar'),
+    kpi:'€593K', kpiLabel:L('estimated holding-cost savings a year','geschatte besparing op voorraadkosten per jaar'),
     root:L('Builds on: capacity planning at Techno Electromech and forecasting at Bever','Bouwt voort op: capaciteitsplanning bij Techno Electromech en forecasting bij Bever'),
     stack:['PostgreSQL','Python','XGBoost','Prophet','Power BI'],
     desc:`<p><strong>DemandIQ NL</strong> is end-to-end FMCG demand analytics built on the public Walmart M5 sales dataset (Kaggle), framed as a Dutch distributor. A star-schema warehouse in PostgreSQL feeds the forecasting and inventory models.</p>
@@ -701,10 +701,10 @@ const PROJECTS = [
     title:'Hoogland', impact:'obs', 
     hook:L('Can promotions lose money?','Kunnen acties geld kosten?'),
     ans:L('All 18 campaigns ran below the average margin: €40.5M less margin, in this simulated retailer.','Alle 18 acties zaten onder de gemiddelde marge: €40,5M minder marge, bij deze gesimuleerde retailer.'),
-    kpi:'€40.5M', kpiLabel:L('less margin on campaign sales than at the average margin rate, in a simulated 55-store retailer','minder marge op actieverkopen dan tegen de gemiddelde marge, bij een gesimuleerde retailer met 55 winkels'),
+    kpi:'€40.5M', kpiLabel:L('less margin on campaign sales than at the average margin rate, in a simulated retailer with 54 stores and a web shop','minder marge op actieverkopen dan tegen de gemiddelde marge, bij een gesimuleerde retailer met 54 winkels en een webshop'),
     root:L('Rooted in: Bever','Gebaseerd op: Bever'),
     stack:['dbt','DuckDB','Python','Power BI','MotherDuck'],
-    desc:`<p><strong>Hoogland</strong> is a fictional Dutch outdoor retailer with 55 stores, €379M net revenue, 80K loyalty members, 620 SKUs and two years of transactions.</p>
+    desc:`<p><strong>Hoogland</strong> is a fictional Dutch outdoor retailer with 54 stores and a web shop, €379M net revenue, 80K loyalty members, 620 SKUs and two years of transactions.</p>
 <p>A three-layer <strong>dbt warehouse</strong> (13 staging, 5 intermediate, 5 mart models) in DuckDB feeds a six-page Power BI dashboard through MotherDuck. A Python notebook tested six hypotheses with margin comparisons, store benchmarking, regression, correlation and RFM/CLV segmentation.</p>
 <p><strong>Key findings:</strong> all 18 campaigns ran below the average margin rate (€40.5M less margin on their sales); the slowest half of the range sells 4.6% of units; 25 stores sit below their store type's median sales per m² (about €7.1M a year); the two loyalty tiers are indistinguishable, while the top 10% of customers are worth 17.2× the bottom 10%.</p>`,
     github:'https://github.com/HP85-NL/Project-Hoogland-',
