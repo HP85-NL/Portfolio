@@ -89,6 +89,7 @@ section.block{padding:72px 0 0}
 .skills__key{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);margin-top:8px}
 .skills__key i{flex-shrink:0;width:14px;height:14px;border:1px solid #3F7D5C;box-shadow:inset 3px 0 0 #3F7D5C;border-radius:3px;background:#fff}
 @media(max-width:720px){.skrow{grid-template-columns:1fr}}
+.skills__more{display:none;align-items:center;min-height:44px;padding:0 16px;font:inherit;font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--navy);border-radius:6px;cursor:pointer}
 .sk{font:inherit;font-size:13px;padding:4px 10px;border-radius:4px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer}
 .sk:hover,.sk:focus-visible{border-color:var(--ember);color:var(--ember-text)}
 .photo{width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--card);box-shadow:0 0 0 2px var(--ember)}
@@ -343,11 +344,40 @@ section.block{padding:72px 0 0}
   .station::before{content:"";position:absolute;left:-29px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--ember);border:3px solid var(--bg)}
   .station.next::before{background:var(--line-2)}
   .modal-header{padding:22px 20px 14px}.modal-body{padding:18px 20px 24px}
+  /* phone: results on the first screen */
+  .hero{padding-top:22px}
+  .hero > .wrap{display:flex;flex-direction:column;position:relative}
+  .hero__grid,.hero__grid > div{display:contents}
+  .photo{position:absolute;top:0;left:20px;width:64px;height:64px;border-width:3px}
+  .hero__name{order:1;font-size:19px;margin:5px 0 2px;padding-left:80px}
+  .hero__grid .eyebrow{order:2;padding-left:80px;min-height:38px;font-size:11.5px}
+  .hero h1{order:3;font-size:27px;margin-top:16px}
+  .hero__lead{order:4;font-size:16px;margin-top:10px}
+  .results,.sky + .results{order:5;margin-top:16px}
+  .result{padding-top:10px;padding-bottom:10px}
+  .result__num{font-size:21px}
+  .result__txt{font-size:13px;margin-top:3px;line-height:1.35}
+  .result__src{margin-top:3px}
+  .results-cap{order:6;margin-top:2px}
+  .hero__grid .btns{order:7;margin-top:18px}
+  .hero__facts{order:8;margin-top:18px}
+  .hero__roles{order:9}
+  /* phone: flatter project cards */
+  .station{padding:16px}
+  .station .proj{background:none;border:0;border-radius:0;padding:0}
+  .station .proj:hover{background:none}
+  .station .ch{background:var(--bg)}
+  .layer .proj__ans{display:none!important}
+  /* phone: skills by stage on request, no footer drawing */
+  .skills__more{display:inline-flex}
+  .skills:not(.open) .skrows,.skills:not(.open) .skills__key{display:none}
+  .contact .contact__art{display:none}
 }
 @media(max-width:400px){
   .lang button{padding:0 9px}
   .result{padding-right:10px}
   .result + .result{padding-left:10px}
+  .result + .result:nth-child(3){padding-left:0}
   .result__num{font-size:20px}
 }
 </style>
@@ -525,7 +555,8 @@ section.block{padding:72px 0 0}
       <p class="skills__h t" data-en="Skills, and where to see them" data-nl="Vaardigheden, en waar je ze terugziet">Skills, and where to see them</p>
       <p class="skills__lead t" data-en="Supply chain expertise first, then the data toolkit I use for it. Each skill opens the project that shows it." data-nl="Eerst supply chain-expertise, dan de datatools die ik daarvoor gebruik. Elke vaardigheid opent het project waarin die terugkomt.">Supply chain expertise first, then the data toolkit I use for it. Each skill opens the project that shows it.</p>
       <p class="skills__blk t" data-en="Supply chain expertise" data-nl="Supply chain-expertise">Supply chain expertise</p>
-      <div class="skrows">
+      <button class="skills__more t" type="button" aria-expanded="false" aria-controls="skrows" onclick="const o=this.closest('.skills').classList.toggle('open');this.setAttribute('aria-expanded',o);this.dataset.en=o?'Hide skills by stage':'Show skills by stage';this.dataset.nl=o?'Vaardigheden per stap verbergen':'Toon vaardigheden per stap';this.textContent=this.dataset[document.documentElement.lang==='nl'?'nl':'en']" data-en="Show skills by stage" data-nl="Toon vaardigheden per stap">Show skills by stage</button>
+      <div class="skrows" id="skrows">
         <div class="skrow"><div class="skrow__st"><span class="skrow__ic" data-icon="source" aria-hidden="true"></span><span><b class="t" data-en="Supplier" data-nl="Leverancier">Supplier</b><small>Source</small></span></div><div class="skills__list"><button class="sk t" type="button" data-open="supplier" data-en="Supplier scorecards" data-nl="Leveranciersscorecards">Supplier scorecards</button><button class="sk t" type="button" data-open="supplier" data-en="Supplier OTIF" data-nl="Leverancier-OTIF">Supplier OTIF</button><button class="sk t" type="button" data-open="supplier" data-en="Purchase price variance" data-nl="Inkoopprijsverschil">Purchase price variance</button><button class="sk t" type="button" data-open="supplier" data-en="SAP MM data (EKKO, EKPO, MSEG)" data-nl="SAP MM-data (EKKO, EKPO, MSEG)">SAP MM data (EKKO, EKPO, MSEG)</button></div></div>
         <div class="skrow"><div class="skrow__st"><span class="skrow__ic" data-icon="make" aria-hidden="true"></span><span><b class="t" data-en="Manufacturing" data-nl="Productie">Manufacturing</b><small>Make</small></span></div><div class="skills__list"><button class="sk t" type="button" data-open="lumenops" data-en="OEE analysis" data-nl="OEE-analyse">OEE analysis</button><button class="sk t wk" title="Also work experience: Techno Electromech" type="button" data-open="lumenops" data-en="Defect and yield analysis" data-nl="Defect- en yieldanalyse">Defect and yield analysis</button><button class="sk t" type="button" data-open="lumenops" data-en="Changeover losses" data-nl="Omstelverliezen">Changeover losses</button></div></div>
         <div class="skrow"><div class="skrow__st"><span class="skrow__ic" data-icon="plan" aria-hidden="true"></span><span><b class="t" data-en="Planning" data-nl="Planning">Planning</b><small>Plan</small></span></div><div class="skills__list"><button class="sk t wk" title="Also work experience: Bever" type="button" data-open="demandiq" data-en="Demand forecasting" data-nl="Vraagvoorspelling">Demand forecasting</button><button class="sk t" type="button" data-open="demandiq" data-en="Safety stock and reorder points" data-nl="Veiligheidsvoorraad en bestelpunten">Safety stock and reorder points</button><button class="sk t" type="button" data-open="demandiq" data-en="Stockout prioritisation" data-nl="Prioritering van out-of-stockrisico">Stockout prioritisation</button></div></div>

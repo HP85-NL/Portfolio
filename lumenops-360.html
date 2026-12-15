@@ -58,12 +58,20 @@ h1{font-family:var(--f-head);font-weight:800;font-size:34px;line-height:1.2;colo
 .notice{margin-top:18px;padding:12px 14px;border-left:3px solid var(--est);background:#FBF5E6;font-size:14px;color:#5C4A16}
 
 /* key numbers */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
 .kpi__n{font-family:var(--f-num);font-weight:600;font-size:24px;color:var(--navy)}
 .kpi__t{font-size:13px;margin-top:4px}
 .imp{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .imp-obs{color:var(--obs)}.imp-est{color:var(--est)}.imp-sc{color:var(--sc)}
+
+/* in short */
+.short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;background:var(--navy);border-radius:10px;color:#fff}
+.short div{padding:14px 18px}
+.short div + div{border-left:1px solid rgba(255,255,255,.16)}
+.short dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F4A27F}
+.short dd{margin:4px 0 0;font-size:15px;line-height:1.5}
+@media (max-width:760px){.short{grid-template-columns:1fr}.short div{padding:12px 16px}.short div + div{border-left:0;border-top:1px solid rgba(255,255,255,.16)}}
 
 /* sections */
 section{padding:36px 0 8px}
@@ -155,6 +163,12 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
     <span class="tag">Python · DuckDB · dbt · Power BI · Jupyter</span>
   </div>
   <p class="notice"><strong>Simulated plant, not a real company.</strong> LumenTech BV is a fictional OEM LED manufacturer in Eindhoven. Its data was generated in Python and shaped by my 4.5 years in LED production at Techno Electromech (process steps, defect types, downtime reasons). Because the patterns were designed into the simulation, this case shows how I would find and size losses in a real plant. It is not evidence about a real factory.</p>
+
+  <dl class="short" aria-label="In short">
+    <div><dt>Problem</dt><dd>On-time delivery is 80.6% against a 95% target, and nobody knows which cause costs the most capacity.</dd></div>
+    <div><dt>Key finding</dt><dd>Changeovers cost the most: shifts with a changeover run 8.6 OEE (Overall Equipment Effectiveness) points lower.</dd></div>
+    <div><dt>Recommendation</dt><dd>Lock the schedule 48 hours ahead, shorten changeovers on lines 2 and 3, and protect minimum staffing there.</dd></div>
+  </dl>
 
   <div class="kpis">
     <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">68.2%</div><div class="kpi__t">OEE, against an 85% world-class benchmark</div></div>
