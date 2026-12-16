@@ -58,12 +58,20 @@ h1{font-family:var(--f-head);font-weight:800;font-size:34px;line-height:1.2;colo
 .notice{margin-top:18px;padding:12px 14px;border-left:3px solid var(--est);background:#FBF5E6;font-size:14px;color:#5C4A16}
 
 /* key numbers */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
 .kpi__n{font-family:var(--f-num);font-weight:600;font-size:24px;color:var(--navy)}
 .kpi__t{font-size:13px;margin-top:4px}
 .imp{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .imp-obs{color:var(--obs)}.imp-est{color:var(--est)}.imp-sc{color:var(--sc)}
+
+/* in short */
+.short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;background:var(--navy);border-radius:10px;color:#fff}
+.short div{padding:14px 18px}
+.short div + div{border-left:1px solid rgba(255,255,255,.16)}
+.short dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F4A27F}
+.short dd{margin:4px 0 0;font-size:15px;line-height:1.5}
+@media (max-width:760px){.short{grid-template-columns:1fr}.short div{padding:12px 16px}.short div + div{border-left:0;border-top:1px solid rgba(255,255,255,.16)}}
 
 /* sections */
 section{padding:36px 0 8px}
@@ -150,7 +158,13 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
     <span class="tag">Public data · Walmart M5 (Kaggle)</span>
     <span class="tag">PostgreSQL · Python · XGBoost · Prophet · Power BI</span>
   </div>
-  <p class="notice"><strong>Scenario, not a real company.</strong> The data is real public sales data from 10 Walmart stores in the US. For this case it is framed as a fictional Utrecht FMCG distributor (called "Patel Mart B.V." in the repository), with Dutch store regions and category names as labels. All findings describe the dataset, not a real Dutch business.</p>
+  <p class="notice"><strong>Scenario, not a real company.</strong> The data is real public sales data from 10 Walmart stores in the US. For this case it is framed as a fictional Utrecht FMCG distributor (called "Patel Mart B.V." in the repository; not connected to the Patel Mart case study), with Dutch store regions and category names as labels. All findings describe the dataset, not a real Dutch business.</p>
+
+  <dl class="short" aria-label="In short">
+    <div><dt>Problem</dt><dd>One safety stock rule for every product: too much stock on slow products, too little protection on volatile ones.</dd></div>
+    <div><dt>Key finding</dt><dd>A tailored safety stock would hold about €2.37M less stock, roughly €593K a year in holding cost (estimate).</dd></div>
+    <div><dt>Recommendation</dt><dd>Pilot tailored safety stock on Class A food in one region for 8–12 weeks, and review the high-priority list every week.</dd></div>
+  </dl>
 
   <div class="kpis">
     <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">23,311</div><div class="kpi__t">product-store combinations scored for stockout priority</div></div>
@@ -349,8 +363,6 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
     <tr><td>Inventory engine (safety stock, score)</td><td><span class="st st-ok">GitHub file</span></td><td><a href="https://github.com/HP85-NL/demandiq-nl/blob/main/notebooks/05_inventory_engine.ipynb" target="_blank" rel="noopener">05_inventory_engine.ipynb</a></td></tr>
     <tr><td>Live Power BI dashboard</td><td><span class="st st-ok">View online</span></td><td><a href="https://app.powerbi.com/view?r=eyJrIjoiMmIyY2MxYjUtZjhkYS00MTcxLWIzYzMtM2Q0N2E4Mzk2YjRkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener">Open dashboard</a></td></tr>
     <tr><td>Video walkthrough</td><td><span class="st st-ok">Watch</span></td><td><a href="https://youtu.be/gM0MevjftUg" target="_blank" rel="noopener">YouTube</a></td></tr>
-    <tr><td>Power BI file (.pbix)</td><td><span class="st st-no">Not yet published</span></td><td>—</td></tr>
-    <tr><td>Full data dictionary</td><td><span class="st st-no">Not yet published</span></td><td>Summary under <a href="#data">Data</a></td></tr>
   </table></div>
   <p style="margin-top:12px;font-size:14px;color:var(--ink-3)">Evidence published is not the same as evidence audited: these files show what was built, and have not yet been independently reviewed.</p>
 </section>

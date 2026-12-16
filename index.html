@@ -89,6 +89,7 @@ section.block{padding:72px 0 0}
 .skills__key{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);margin-top:8px}
 .skills__key i{flex-shrink:0;width:14px;height:14px;border:1px solid #3F7D5C;box-shadow:inset 3px 0 0 #3F7D5C;border-radius:3px;background:#fff}
 @media(max-width:720px){.skrow{grid-template-columns:1fr}}
+.skills__more{display:none;align-items:center;min-height:44px;padding:0 16px;font:inherit;font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--navy);border-radius:6px;cursor:pointer}
 .sk{font:inherit;font-size:13px;padding:4px 10px;border-radius:4px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer}
 .sk:hover,.sk:focus-visible{border-color:var(--ember);color:var(--ember-text)}
 .photo{width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--card);box-shadow:0 0 0 2px var(--ember)}
@@ -177,6 +178,23 @@ section.block{padding:72px 0 0}
 .proj:hover{border-color:var(--navy);background:#fff}
 .proj__hook{font-family:var(--f-head);font-weight:700;font-size:15px;line-height:1.35}
 .proj__ans{font-size:14px;color:var(--ink-2);margin-top:3px}
+.ch{display:block;margin:12px 0 2px;padding:11px 12px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.ch__t{display:block;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.4;margin-bottom:8px}
+.ch__r{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center;min-height:20px;font-size:12px;line-height:1.25;color:var(--ink-2)}
+.ch__b{display:flex;align-items:center;gap:6px;min-width:0}
+.ch__b i{display:block;height:12px;border-radius:0 4px 4px 0;background:#8391A8;flex:none}
+.ch__b b{font-family:var(--f-num);font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap}
+.ch__r.hi i,.ch__c.hi i{background:var(--ember)}
+.ch__r.hi{color:var(--ink);font-weight:600}.ch__r.hi b{font-weight:700}
+.ch__cols{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;height:96px;align-items:end;border-bottom:1px solid var(--line-2)}
+.ch__c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.ch__c b{font-family:var(--f-num);font-size:11px;font-weight:500;color:var(--ink);line-height:16px}
+.ch__c.hi b{font-weight:700}
+.ch__c i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:#8391A8}
+.station--wide{grid-column:1/-1}
+@media(min-width:800px){.station--wide .proj{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start;grid-template-rows:auto auto auto 1fr}.station--wide .proj>*{grid-column:1}.station--wide .ch{grid-column:2;grid-row:1/-1;margin:0}.station--wide .proj__meta{align-self:end}}
+.ch__g{display:grid;gap:8px;margin-top:4px;font-size:11px;color:var(--ink-2);text-align:center}
+.ch__g span{border-top:2px solid #8391A8;padding-top:3px}.ch__g span.hi{border-color:var(--ember);font-weight:600;color:var(--ink)}
 .proj__meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:12px;color:var(--ink-3)}
 .proj__name{font-weight:600;color:var(--ink)}
 .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--soft);color:var(--ink-2)}
@@ -326,11 +344,40 @@ section.block{padding:72px 0 0}
   .station::before{content:"";position:absolute;left:-29px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--ember);border:3px solid var(--bg)}
   .station.next::before{background:var(--line-2)}
   .modal-header{padding:22px 20px 14px}.modal-body{padding:18px 20px 24px}
+  /* phone: results on the first screen */
+  .hero{padding-top:22px}
+  .hero > .wrap{display:flex;flex-direction:column;position:relative}
+  .hero__grid,.hero__grid > div{display:contents}
+  .photo{position:absolute;top:0;left:20px;width:64px;height:64px;border-width:3px}
+  .hero__name{order:1;font-size:19px;margin:5px 0 2px;padding-left:80px}
+  .hero__grid .eyebrow{order:2;padding-left:80px;min-height:38px;font-size:11.5px}
+  .hero h1{order:3;font-size:27px;margin-top:16px}
+  .hero__lead{order:4;font-size:16px;margin-top:10px}
+  .results,.sky + .results{order:5;margin-top:16px}
+  .result{padding-top:10px;padding-bottom:10px}
+  .result__num{font-size:21px}
+  .result__txt{font-size:13px;margin-top:3px;line-height:1.35}
+  .result__src{margin-top:3px}
+  .results-cap{order:6;margin-top:2px}
+  .hero__grid .btns{order:7;margin-top:18px}
+  .hero__facts{order:8;margin-top:18px}
+  .hero__roles{order:9}
+  /* phone: flatter project cards */
+  .station{padding:16px}
+  .station .proj{background:none;border:0;border-radius:0;padding:0}
+  .station .proj:hover{background:none}
+  .station .ch{background:var(--bg)}
+  .layer .proj__ans{display:none!important}
+  /* phone: skills by stage on request, no footer drawing */
+  .skills__more{display:inline-flex}
+  .skills:not(.open) .skrows,.skills:not(.open) .skills__key{display:none}
+  .contact .contact__art{display:none}
 }
 @media(max-width:400px){
   .lang button{padding:0 9px}
   .result{padding-right:10px}
   .result + .result{padding-left:10px}
+  .result + .result:nth-child(3){padding-left:0}
   .result__num{font-size:20px}
 }
 </style>
@@ -508,7 +555,8 @@ section.block{padding:72px 0 0}
       <p class="skills__h t" data-en="Skills, and where to see them" data-nl="Vaardigheden, en waar je ze terugziet">Skills, and where to see them</p>
       <p class="skills__lead t" data-en="Supply chain expertise first, then the data toolkit I use for it. Each skill opens the project that shows it." data-nl="Eerst supply chain-expertise, dan de datatools die ik daarvoor gebruik. Elke vaardigheid opent het project waarin die terugkomt.">Supply chain expertise first, then the data toolkit I use for it. Each skill opens the project that shows it.</p>
       <p class="skills__blk t" data-en="Supply chain expertise" data-nl="Supply chain-expertise">Supply chain expertise</p>
-      <div class="skrows">
+      <button class="skills__more t" type="button" aria-expanded="false" aria-controls="skrows" onclick="const o=this.closest('.skills').classList.toggle('open');this.setAttribute('aria-expanded',o);this.dataset.en=o?'Hide skills by stage':'Show skills by stage';this.dataset.nl=o?'Vaardigheden per stap verbergen':'Toon vaardigheden per stap';this.textContent=this.dataset[document.documentElement.lang==='nl'?'nl':'en']" data-en="Show skills by stage" data-nl="Toon vaardigheden per stap">Show skills by stage</button>
+      <div class="skrows" id="skrows">
         <div class="skrow"><div class="skrow__st"><span class="skrow__ic" data-icon="source" aria-hidden="true"></span><span><b class="t" data-en="Supplier" data-nl="Leverancier">Supplier</b><small>Source</small></span></div><div class="skills__list"><button class="sk t" type="button" data-open="supplier" data-en="Supplier scorecards" data-nl="Leveranciersscorecards">Supplier scorecards</button><button class="sk t" type="button" data-open="supplier" data-en="Supplier OTIF" data-nl="Leverancier-OTIF">Supplier OTIF</button><button class="sk t" type="button" data-open="supplier" data-en="Purchase price variance" data-nl="Inkoopprijsverschil">Purchase price variance</button><button class="sk t" type="button" data-open="supplier" data-en="SAP MM data (EKKO, EKPO, MSEG)" data-nl="SAP MM-data (EKKO, EKPO, MSEG)">SAP MM data (EKKO, EKPO, MSEG)</button></div></div>
         <div class="skrow"><div class="skrow__st"><span class="skrow__ic" data-icon="make" aria-hidden="true"></span><span><b class="t" data-en="Manufacturing" data-nl="Productie">Manufacturing</b><small>Make</small></span></div><div class="skills__list"><button class="sk t" type="button" data-open="lumenops" data-en="OEE analysis" data-nl="OEE-analyse">OEE analysis</button><button class="sk t wk" title="Also work experience: Techno Electromech" type="button" data-open="lumenops" data-en="Defect and yield analysis" data-nl="Defect- en yieldanalyse">Defect and yield analysis</button><button class="sk t" type="button" data-open="lumenops" data-en="Changeover losses" data-nl="Omstelverliezen">Changeover losses</button></div></div>
         <div class="skrow"><div class="skrow__st"><span class="skrow__ic" data-icon="plan" aria-hidden="true"></span><span><b class="t" data-en="Planning" data-nl="Planning">Planning</b><small>Plan</small></span></div><div class="skills__list"><button class="sk t wk" title="Also work experience: Bever" type="button" data-open="demandiq" data-en="Demand forecasting" data-nl="Vraagvoorspelling">Demand forecasting</button><button class="sk t" type="button" data-open="demandiq" data-en="Safety stock and reorder points" data-nl="Veiligheidsvoorraad en bestelpunten">Safety stock and reorder points</button><button class="sk t" type="button" data-open="demandiq" data-en="Stockout prioritisation" data-nl="Prioritering van out-of-stockrisico">Stockout prioritisation</button></div></div>
@@ -661,7 +709,7 @@ const PROJECTS = [
     title:'DemandIQ NL', impact:'est', 
     hook:L('How much stock is too much?','Hoeveel voorraad is te veel?'),
     ans:L('€593K a year too much, across 23,311 product-store combinations.','€593K per jaar te veel, over 23.311 product-winkelcombinaties.'),
-    kpi:'€593K', kpiLabel:L('projected holding-cost savings a year','verwachte besparing op voorraadkosten per jaar'),
+    kpi:'€593K', kpiLabel:L('estimated holding-cost savings a year','geschatte besparing op voorraadkosten per jaar'),
     root:L('Builds on: capacity planning at Techno Electromech and forecasting at Bever','Bouwt voort op: capaciteitsplanning bij Techno Electromech en forecasting bij Bever'),
     stack:['PostgreSQL','Python','XGBoost','Prophet','Power BI'],
     desc:`<p><strong>DemandIQ NL</strong> is end-to-end FMCG demand analytics built on the public Walmart M5 sales dataset (Kaggle), framed as a Dutch distributor. A star-schema warehouse in PostgreSQL feeds the forecasting and inventory models.</p>
@@ -701,10 +749,10 @@ const PROJECTS = [
     title:'Hoogland', impact:'obs', 
     hook:L('Can promotions lose money?','Kunnen acties geld kosten?'),
     ans:L('All 18 campaigns ran below the average margin: €40.5M less margin, in this simulated retailer.','Alle 18 acties zaten onder de gemiddelde marge: €40,5M minder marge, bij deze gesimuleerde retailer.'),
-    kpi:'€40.5M', kpiLabel:L('less margin on campaign sales than at the average margin rate, in a simulated 55-store retailer','minder marge op actieverkopen dan tegen de gemiddelde marge, bij een gesimuleerde retailer met 55 winkels'),
+    kpi:'€40.5M', kpiLabel:L('less margin on campaign sales than at the average margin rate, in a simulated retailer with 54 stores and a web shop','minder marge op actieverkopen dan tegen de gemiddelde marge, bij een gesimuleerde retailer met 54 winkels en een webshop'),
     root:L('Rooted in: Bever','Gebaseerd op: Bever'),
     stack:['dbt','DuckDB','Python','Power BI','MotherDuck'],
-    desc:`<p><strong>Hoogland</strong> is a fictional Dutch outdoor retailer with 55 stores, €379M net revenue, 80K loyalty members, 620 SKUs and two years of transactions.</p>
+    desc:`<p><strong>Hoogland</strong> is a fictional Dutch outdoor retailer with 54 stores and a web shop, €379M net revenue, 80K loyalty members, 620 SKUs and two years of transactions.</p>
 <p>A three-layer <strong>dbt warehouse</strong> (13 staging, 5 intermediate, 5 mart models) in DuckDB feeds a six-page Power BI dashboard through MotherDuck. A Python notebook tested six hypotheses with margin comparisons, store benchmarking, regression, correlation and RFM/CLV segmentation.</p>
 <p><strong>Key findings:</strong> all 18 campaigns ran below the average margin rate (€40.5M less margin on their sales); the slowest half of the range sells 4.6% of units; 25 stores sit below their store type's median sales per m² (about €7.1M a year); the two loyalty tiers are indistinguishable, while the top 10% of customers are worth 17.2× the bottom 10%.</p>`,
     github:'https://github.com/HP85-NL/Project-Hoogland-',
@@ -790,12 +838,30 @@ const STATIONS = [
 ];
 const LAYER = ['bi360','sql','salesfin'];
 
+/* Card charts: every value is published in that project's case study, dashboard or chapter */
+const CHARTS = {
+  supplier:{ t:L('On time and in full per vendor, % of delivery lines (target 95%)','Op tijd en compleet per leverancier, % van leverregels (doel 95%)'), cols:[[93.4],[91.2],[82.2],[80.8],[59.7,1],[53.2,1],[53.2,1],[37.8,1]], max:100,
+    groups:[[4,L('Grade A and B','Klasse A en B')],[4,L('Grade C','Klasse C'),1]] },
+  lumenops:{ t:L('OEE points lost per cause','Verloren OEE-punten per oorzaak'), rows:[[L('Changeovers','Omstellingen'),8.6,1],[L('Understaffing','Onderbezetting'),3.3],[L('Evening shift','Avonddienst'),1.6]], max:8.6, d:1 },
+  demandiq:{ t:L('Average safety stock per product and store, units','Gemiddelde veiligheidsvoorraad per product en winkel, stuks'), rows:[[L('14-day rule','14-dagenregel'),34,1],[L('Tailored','Op maat'),5.5]], max:34, d:0 },
+  patelmart:{ t:L('Share of orders, %','Aandeel van de orders, %'), rows:[[L('On time','Op tijd'),59.2],[L('In full','Compleet'),52.9],[L('Both (OTIF)','Beide (OTIF)'),28.9,1]], max:100, d:1, u:'%' },
+  commercial:{ t:L('Less margin than average, € million','Minder marge dan gemiddeld, € miljoen'), rows:[[L('Seasonal','Seizoen'),19.5,1],[L('Clearance','Uitverkoop'),11.5],[L('Black Friday','Black Friday'),5.5],[L('Gifting','Cadeaus'),4.0]], max:19.5, d:1, p:'€', u:'M' },
+  lastmile:{ t:L('Reasons for failed deliveries, %','Redenen voor mislukte bezorgingen, %'), rows:[[L('Not home','Niet thuis'),50.1,1],[L('Access issue','Geen toegang'),18.3],[L('Wrong address','Verkeerd adres'),15.3],[L('Damaged','Beschadigd'),8.9],[L('Refused','Geweigerd'),7.4]], max:50.1, d:1, u:'%' },
+  fieldnotes:{ t:L('What I was paid for, before deductions','Waarvoor ik betaald werd, vóór inhoudingen'), rows:[[L('Pickup','Ophalen'),8100,1],[L('Distance','Afstand'),6326],[L('Drop-off','Afleveren'),3213],[L('Surge bonus','Piekbonus'),2351],[L('Tips','Fooien'),906]], max:8100, d:0, p:'€' }
+};
+const nf = (v, d) => v.toLocaleString(currentLang === 'nl' ? 'nl-NL' : 'en-GB', {minimumFractionDigits:d, maximumFractionDigits:d});
+function cardChart(id) {
+  const c = CHARTS[id]; if (!c) return '';
+  if (c.cols) return `<span class="ch"><span class="ch__t">${tr(c.t)}</span><span class="ch__cols">${c.cols.map(([v,h]) => `<span class="ch__c${h?' hi':''}"><b>${nf(v,0)}</b><i style="height:${v/c.max*78}%"></i></span>`).join('')}</span><span class="ch__g" style="grid-template-columns:${c.groups.map(g=>g[0]+'fr').join(' ')}">${c.groups.map(g => `<span class="${g[2]?'hi':''}">${tr(g[1])}</span>`).join('')}</span></span>`;
+  return `<span class="ch"><span class="ch__t">${tr(c.t)}</span>${c.rows.map(([l,v,h]) => `<span class="ch__r${h?' hi':''}"><span>${tr(l)}</span><span class="ch__b"><i style="width:calc((100% - 58px) * ${(v/c.max).toFixed(3)})"></i><b>${c.p||''}${nf(v, v%1 ? 1 : (c.d||0))}${c.u||''}</b></span></span>`).join('')}</span>`;
+}
 function projButton(p) {
   const tag = p.page ? 'a' : 'button';
   const attr = p.page ? `href="${p.page}"` : 'type="button"';
   return `<${tag} class="proj" data-id="${p.id}" ${attr}>
     ${impTag(p.impact)}<span class="proj__hook" style="display:block">${tr(p.hook)}</span>
     <span class="proj__ans" style="display:block">${tr(p.ans)}</span>
+    ${cardChart(p.id)}
     <span class="proj__meta"><span class="proj__name">${p.fn ? tr(p.fn) + ' · ' : ''}${p.title}</span>${domTag(p)}${p.tier==='si'?`<span class="tag si">${tr(TIER.si)}</span>`:''}<span class="tag${p.data==='own'?' own':''}">${tr(DATA[p.data])}</span><span class="proj__open">${p.fieldNotes ? tr(L('Read →','Lees →')) : (p.page ? tr(L('Read the case study →','Lees de case →')) : tr(L('View project →','Bekijk project →')))}</span></span>
   </${tag}>`;
 }
@@ -858,11 +924,13 @@ function renderStations() {
     const has = s.projects.length > 0;
     return `<li class="station${has ? '' : ' next'}" id="st-${s.id}">
       <div class="station__head"><span class="station__no" aria-hidden="true"><svg viewBox="0 0 28 28">${ICONS[s.id]}</svg></span><span class="station__name">${tr(s.name)}<small>${s.stage}</small></span></div>
-      <p class="station__q">${tr(s.q)}</p>
-      ${has ? s.projects.map(id => projButton(byId(id))).join('') : `<p class="next-note">${tr(s.next)}</p>`}
+      ${has ? s.projects.filter(id => id !== 'fieldnotes').map(id => projButton(byId(id))).join('') : `<p class="next-note">${tr(s.next)}</p>`}
       <p class="job-proof">${tr(s.job)}</p>
     </li>`;
-  }).join('');
+  }).join('') + `<li class="station station--wide">
+      <div class="station__head"><span class="station__no" aria-hidden="true"><svg viewBox="0 0 28 28">${ICONS.home}</svg></span><span class="station__name">${tr(L('Last mile: my own deliveries','Laatste kilometer: mijn eigen bezorgingen'))}<small>${tr(L('Deliver · real data','Deliver · echte data'))}</small></span></div>
+      ${projButton(byId('fieldnotes'))}
+    </li>`;
   document.getElementById('layerGrid').innerHTML = LAYER.map(id => projButton(byId(id))).join('');
   document.querySelectorAll('button.proj').forEach(b => b.addEventListener('click', () => openModal(byId(b.dataset.id))));
 }

@@ -58,12 +58,20 @@ h1{font-family:var(--f-head);font-weight:800;font-size:34px;line-height:1.2;colo
 .notice{margin-top:18px;padding:12px 14px;border-left:3px solid var(--est);background:#FBF5E6;font-size:14px;color:#5C4A16}
 
 /* key numbers */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
 .kpi__n{font-family:var(--f-num);font-weight:600;font-size:24px;color:var(--navy)}
 .kpi__t{font-size:13px;margin-top:4px}
 .imp{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .imp-obs{color:var(--obs)}.imp-est{color:var(--est)}.imp-sc{color:var(--sc)}
+
+/* in short */
+.short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;background:var(--navy);border-radius:10px;color:#fff}
+.short div{padding:14px 18px}
+.short div + div{border-left:1px solid rgba(255,255,255,.16)}
+.short dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F4A27F}
+.short dd{margin:4px 0 0;font-size:15px;line-height:1.5}
+@media (max-width:760px){.short{grid-template-columns:1fr}.short div{padding:12px 16px}.short div + div{border-left:0;border-top:1px solid rgba(255,255,255,.16)}}
 
 /* sections */
 section{padding:36px 0 8px}
@@ -156,6 +164,12 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
   </div>
   <p class="notice"><strong>SAP S/4HANA-style data model, simulated.</strong> LumenTech BV is a fictional LED manufacturer in Eindhoven. The tables and field names mirror SAP MM (Materials Management) and QM (Quality Management), but no SAP system was used, and every vendor's behaviour was designed in the data generator. This case shows how I would measure suppliers in a real plant. It is not evidence about real companies.</p>
 
+  <dl class="short" aria-label="In short">
+    <div><dt>Problem</dt><dd>Vendors are chosen mainly on unit price, so the cost of late, short and rejected deliveries stays invisible.</dd></div>
+    <div><dt>Key finding</dt><dd>Only 68.4% of delivery lines arrive on time and in full, and C-grade vendors hold 47.3% of spend.</dd></div>
+    <div><dt>Recommendation</dt><dd>Move LED chip volume to the A-grade second source, and put the weakest vendor on an improvement plan.</dd></div>
+  </dl>
+
   <div class="kpis">
     <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">68.4%</div><div class="kpi__t">supplier OTIF across 1,080 delivery lines, against a 95% target</div></div>
     <div class="kpi"><span class="imp imp-obs">Observed finding</span><div class="kpi__n">47.3%</div><div class="kpi__t">of €6.3M component spend with C-grade vendors</div></div>
@@ -240,7 +254,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;font
   <div class="find">
     <span class="imp imp-obs">Observed finding</span>
     <h3>Late deliveries are the main reason lines miss OTIF</h3>
-    <p>Of 341 missed delivery lines, 173 arrived late, 130 arrived short (less than 98% accepted) and 35 too early. ShenZhen CircuitPro is the exception: it misses more often by delivering short than late. Each pattern needs a different conversation with the vendor.</p>
+    <p>Of 341 missed delivery lines, 173 arrived late, 130 arrived short (less than 98% accepted), 35 arrived too early and 3 were not delivered. ShenZhen CircuitPro is the exception: it misses more often by delivering short than late. Each pattern needs a different conversation with the vendor.</p>
   </div>
   <div class="find">
     <span class="imp imp-obs">Observed finding</span>
